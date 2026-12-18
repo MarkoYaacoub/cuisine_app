@@ -1,4 +1,6 @@
-# Cuisine de la semaine
+# Hashi
+
+*Asian home cooking, made simple.*
 
 Application web pour iPad (et téléphone) qui sert à :
 

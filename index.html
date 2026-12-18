@@ -2,51 +2,52 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cuisine de la semaine</title>
-<meta name="claude:search" content="Application de planification de repas pour iPad, façon livre de cuisine moderne : on choisit chaque semaine des recettes asiatiques (vietnamiennes, chinoises, thaïes, japonaises, coréennes) illustrées au trait, l'app en tire une liste de courses par rayon que l'on coche, ajuste et complète, puis affiche chaque recette en mode cuisine avec des quantités adaptées au nombre de portions. Fond blanc, encre noire, un accent rouge. Aussi appelée planificateur de menus, meal prep ou liste de courses partagée.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hashi</title>
+<meta name="claude:search" content="Hashi, application de planification de repas pour iPad : on choisit chaque semaine des recettes asiatiques (vietnamiennes, chinoises, thaïes, japonaises, coréennes) illustrées au trait, l'app en tire une liste de courses par rayon que l'on coche, ajuste et complète, puis affiche chaque recette en mode cuisine avec des quantités adaptées au nombre de portions. Couleurs vert matcha, riz et laque rouge, symbole en forme de H fait de baguettes. Aussi appelée planificateur de menus, meal prep ou liste de courses partagée.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#1e4635">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Cuisine">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Hashi">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#fff;--ink:#141414;--mut:#6e6a65;--line:#e8e5e0;--soft:#f6f4f0;--paper:#fff;--acc:#c8321a;--tint:#fbf3f1;--ok:#2f7d4e;--on:#fff}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#141210;--ink:#f2eee9;--mut:#a39b94;--line:#2e2925;--soft:#1d1a17;--paper:#28231f;--acc:#ff6e5a;--tint:#2b1c18;--ok:#5cc28a;--on:#141210}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#141210;--ink:#f2eee9;--mut:#a39b94;--line:#2e2925;--soft:#1d1a17;--paper:#28231f;--acc:#ff6e5a;--tint:#2b1c18;--ok:#5cc28a;--on:#141210}
+:root{color-scheme:light;--bg:#fbf8f2;--ink:#14201a;--mut:#5e6a62;--line:#e5dfd3;--soft:#f2ece0;--paper:#fff;--acc:#c93520;--tint:#fcebe6;--ok:#2e7d5b;--on:#fbf8f2;--brand:#1e4635;--cream:#f3eee3}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0e1813;--ink:#eee9df;--mut:#9ba69f;--line:#26342c;--soft:#16231c;--paper:#1f2e26;--acc:#ff6a50;--tint:#2b1b16;--ok:#5cc28a;--on:#0e1813;--brand:#1e4635;--cream:#f3eee3}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e1813;--ink:#eee9df;--mut:#9ba69f;--line:#26342c;--soft:#16231c;--paper:#1f2e26;--acc:#ff6a50;--tint:#2b1b16;--ok:#5cc28a;--on:#0e1813;--brand:#1e4635;--cream:#f3eee3}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.06;margin:0}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.06;letter-spacing:-.025em;margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
 input,select,textarea{font-size:16px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);min-height:46px;width:100%}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 a{color:var(--ink)}
 svg{display:block;width:100%;height:auto}
-.ser{font-family:"Instrument Serif",Georgia,serif}
+.ser{font-family:"Space Grotesk",Inter,sans-serif}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-.top{border-bottom:1px solid var(--line);background:var(--bg)}
-.top .in{max-width:1240px;margin:auto;padding:0 32px;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:8px 24px;flex-wrap:wrap}
-.brand{font-family:"Instrument Serif",Georgia,serif;font-size:28px;line-height:1;text-decoration:none}
+.top{background:var(--brand);color:var(--cream);padding-top:env(safe-area-inset-top)}
+.brand svg{width:30px;height:30px}
+.top .in{max-width:1240px;margin:auto;padding:0 32px;min-height:72px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px 24px}
+.top .st{justify-self:end}
+.brand{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;font-size:26px;letter-spacing:-.04em;line-height:1;text-decoration:none;color:var(--cream);display:flex;align-items:center;gap:10px}
 .tabs{display:flex;gap:28px;font-weight:500;overflow-x:auto}
-.tabs a{color:var(--mut);text-decoration:none;padding:24px 0 22px;border-bottom:2px solid transparent;white-space:nowrap}
-.tabs a.on{color:var(--ink);border-color:var(--acc)}
-.st{font-size:13px;color:var(--mut);display:flex;align-items:center;gap:8px;white-space:nowrap}
-.st::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok)}
-.st[data-s=loading]::before{background:#d9a400}.st[data-s=local]::before,.st[data-s=err]::before,.st[data-s=stale]::before,.st[data-s=ro]::before{background:var(--acc)}
+.tabs a{color:rgba(243,238,227,.68);text-decoration:none;padding:24px 0 22px;border-bottom:2px solid transparent;white-space:nowrap}
+.tabs a.on{color:var(--cream);border-color:#e8452c}
+.st{font-size:13px;color:rgba(243,238,227,.75);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.st::before{content:"";width:7px;height:7px;border-radius:50%;background:#7fd6a4}
+.st[data-s=loading]::before{background:#f2c14e}.st[data-s=local]::before,.st[data-s=err]::before,.st[data-s=stale]::before,.st[data-s=ro]::before{background:#ff8a70}
 main{max-width:1240px;margin:auto;padding:30px 32px 80px}
-@media(max-width:700px){.top .in{padding:10px 18px}.tabs{gap:20px;order:3;width:100%}.tabs a{padding:10px 0}main{padding:22px 18px 70px}}
+@media(max-width:700px){.top .in{display:flex;flex-wrap:wrap;justify-content:space-between;padding:10px 18px}.tabs{gap:20px;order:3;width:100%}.tabs a{padding:10px 0}main{padding:22px 18px 70px}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-weight:500;cursor:pointer;text-decoration:none;white-space:nowrap}
-.btn.ink{background:var(--ink);border-color:var(--ink);color:var(--on)}
+.btn.ink{background:var(--brand);border-color:var(--brand);color:var(--cream)}
 .btn.out{border-color:var(--ink)}
 .btn.dng{color:var(--acc)}
 .btn svg,.rnd svg,.pk svg{width:17px;height:17px}
@@ -60,7 +61,7 @@ main{max-width:1240px;margin:auto;padding:30px 32px 80px}
 .ill svg{aspect-ratio:4/3}
 </style>
 <header class="top"><div class="in">
-<a class="brand" href="#semaine">Cuisine de la semaine</a>
+<a class="brand" href="#semaine" aria-label="Hashi, accueil"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M48 176 L58 24 Q61 18 64 24 L72 176 Q60 184 48 176 Z" fill="#f3eee3"/><path d="M128 176 L136 24 Q139 18 142 24 L152 176 Q140 184 128 176 Z" fill="#f3eee3"/><rect x="50" y="94" width="100" height="22" rx="11" fill="#e8452c"/></svg>hashi</a>
 <nav class="tabs" aria-label="Sections"><a href="#semaine" data-v="semaine">Semaine</a><a href="#courses" data-v="courses">Courses</a><a href="#recettes" data-v="recettes">Recettes</a><a href="#reglages" data-v="reglages">Réglages</a></nav>
 <span id="st" class="st" data-s="loading" role="status">Synchronisation…</span>
 </div></header>
@@ -69,10 +70,10 @@ main{max-width:1240px;margin:auto;padding:30px 32px 80px}
 .wkgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:36px}
 @media(min-width:960px){.wkgrid{grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:44px}.wkside{position:sticky;top:16px;align-self:start}}
 .wkside{display:flex;flex-direction:column;gap:18px}
-.wkside h1{font-size:42px;letter-spacing:-.01em}
-.wkside h1 em{color:var(--acc)}
+.wkside h1{font-size:38px;line-height:1.05}
+.wkside h1 em{color:var(--acc);font-style:normal}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:14px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
-.stats b{display:block;font:400 30px/1 "Instrument Serif",Georgia,serif}
+.stats b{display:block;font:600 28px/1 "Space Grotesk",Inter,sans-serif}
 .stats span{display:block;font-size:12px;color:var(--mut);margin-top:4px;line-height:1.3}
 .lab{font-size:13px;font-weight:600;margin:0 0 4px}
 .sl{list-style:none;margin:0;padding:0}
@@ -83,29 +84,30 @@ main{max-width:1240px;margin:auto;padding:30px 32px 80px}
 .sib b{display:block;font-weight:500}.sib small{display:block;font-size:13px;color:var(--mut)}
 .gocourses{margin-top:4px;height:52px;width:100%}
 .sechead{display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;margin-bottom:14px}
-.sechead h2{font-size:32px}
+.sechead h2{font-size:28px}
 .srch{width:260px;max-width:100%;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:0 16px;color:var(--mut);min-height:44px}
 .srch svg{width:16px;flex:none}
 .srch input{border:0;padding:0;min-height:42px;background:transparent;outline:none}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
 .chip{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-weight:500;cursor:pointer}
-.chip.on{background:var(--ink);border-color:var(--ink);color:var(--on)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:24px 16px}
+.chip.on{background:var(--brand);border-color:var(--brand);color:var(--cream)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:26px 16px;align-items:start}
+#sum{display:flex;flex-direction:column;gap:18px}
 .card{position:relative}
 .cb{display:flex;flex-direction:column;gap:2px;width:100%;border:0;background:none;padding:0 54px 0 0;text-align:left;cursor:pointer}
 .cb .ill{margin:0 -54px 8px 0}
 .cc{font-size:12px;color:var(--mut)}
-.cn{font:400 22px/1.1 "Instrument Serif",Georgia,serif}
+.cn{font:600 19px/1.15 "Space Grotesk",Inter,sans-serif;letter-spacing:-.015em}
 .cm{font-size:13px;color:var(--mut);margin-top:2px}
-.pk{position:absolute;right:0;bottom:0;width:44px;height:44px;border-radius:50%;border:1px solid var(--ink);background:var(--bg);display:grid;place-items:center;cursor:pointer;padding:0}
-.card.on .pk{background:var(--ink);color:var(--on)}
-.card.on .ill{box-shadow:inset 0 0 0 2px var(--ink)}
+.pk{position:absolute;right:0;bottom:2px;width:44px;height:44px;border-radius:50%;border:1px solid var(--ink);background:var(--bg);display:grid;place-items:center;cursor:pointer;padding:0}
+.card.on .pk{background:var(--brand);border-color:var(--brand);color:var(--cream)}
+.card.on .ill{box-shadow:inset 0 0 0 2px var(--brand)}
 </style>
 <style>
 .chead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 24px;flex-wrap:wrap}
-.chead h1{font-size:42px;margin-top:6px}
+.chead h1{font-size:38px;margin-top:6px}
 .prog{width:300px;max-width:100%}
-.prog p{margin:0 0 8px;font-size:14px;color:var(--mut)}.prog b{font:400 26px/1 "Instrument Serif",Georgia,serif;color:var(--ink)}
+.prog p{margin:0 0 8px;font-size:14px;color:var(--mut)}.prog b{font:600 24px/1 "Space Grotesk",Inter,sans-serif;color:var(--ink)}
 .pbar{height:4px;background:var(--line);border-radius:2px;overflow:hidden}.pbar span{display:block;height:100%;background:var(--acc)}
 .addf{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1.2fr) auto;gap:10px;padding:12px;background:var(--soft);border-radius:16px;margin:18px 0 22px}
 .addf input,.addf select{background:var(--bg);min-height:44px}
@@ -113,14 +115,14 @@ main{max-width:1240px;margin:auto;padding:30px 32px 80px}
 @media(max-width:700px){.addf{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.addf #mn{grid-column:1/-1}}
 .aisles{columns:4 230px;column-gap:28px}
 .aisle{break-inside:avoid;margin-bottom:22px}
-.aisle h2{font-size:21px;line-height:1.2;padding-bottom:6px;border-bottom:1px solid var(--ink);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.aisle h2{font-size:18px;line-height:1.2;padding-bottom:6px;border-bottom:1px solid var(--ink);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .aisle h2 span{font:400 12px Inter,sans-serif;color:var(--mut)}
 .aisle ul,.rem{list-style:none;margin:0;padding:0}
 .row{display:grid;grid-template-columns:30px minmax(0,1fr) auto 32px;gap:6px;align-items:center;border-bottom:1px solid var(--line);font-size:14.5px}
 .ck{width:30px;height:40px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
 .ck span{width:19px;height:19px;border-radius:50%;border:1.5px solid var(--mut);display:grid;place-items:center}
-.ck svg{width:11px;color:var(--on)}
-.done .ck span{background:var(--ink);border-color:var(--ink)}
+.ck svg{width:11px;color:var(--cream)}
+.done .ck span{background:var(--brand);border-color:var(--brand)}
 .nm{padding:8px 0}
 .nm small{color:var(--mut);font-size:11.5px}
 .done .nm>span{text-decoration:line-through;color:var(--mut)}
@@ -134,14 +136,16 @@ main{max-width:1240px;margin:auto;padding:30px 32px 80px}
 <style>
 .back{display:inline-flex;align-items:center;min-height:36px;font-weight:500;text-decoration:none}
 .rv{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
-@media(min-width:960px){.rv{grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:48px}.rside{position:sticky;top:16px;align-self:start}}
+@media(min-width:760px){.rv{grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:32px}.rside{position:sticky;top:16px;align-self:start}.rside .ing{grid-template-columns:84px minmax(0,1fr);font-size:15px}}
+@media(min-width:1100px){.rv{grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:48px}.rside .ing{grid-template-columns:100px minmax(0,1fr)}}
+@media(max-width:759px){.rside .ill{max-width:300px}}
 .rside{display:flex;flex-direction:column;gap:14px}
 .macros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:12px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
-.macros b{display:block;font:400 26px/1 "Instrument Serif",Georgia,serif}.macros b.a{color:var(--acc)}
+.macros b{display:block;font:600 24px/1 "Space Grotesk",Inter,sans-serif}.macros b.a{color:var(--acc)}
 .macros span{font-size:12px;color:var(--mut)}
 .per{font-size:13px;color:var(--mut);margin:-4px 0 0}
 .ihead{display:flex;justify-content:space-between;align-items:baseline;margin-top:6px}
-.ihead h2,.phead h2{font-size:26px}
+.ihead h2,.phead h2{font-size:22px}
 .ihead span,.phead span{font-size:13px;color:var(--mut)}
 .ings{list-style:none;margin:0;padding:0}
 .ing{width:100%;border:0;border-bottom:1px solid var(--line);background:none;display:grid;grid-template-columns:100px minmax(0,1fr);gap:10px;text-align:left;padding:7px 0;cursor:pointer;font-size:15.5px;align-items:baseline}
@@ -149,25 +153,26 @@ main{max-width:1240px;margin:auto;padding:30px 32px 80px}
 .ing.done{opacity:.4}.ing.done span{text-decoration:line-through}
 .rmain{display:flex;flex-direction:column;gap:14px}
 .rmeta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mut)}
-.rmain h1{font-size:clamp(36px,4.4vw,50px);letter-spacing:-.01em}
+.rmain h1{font-size:clamp(32px,4vw,44px)}
 .ract{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--line)}
 .por{display:flex;align-items:center;gap:12px;padding-right:8px}
-.por div{min-width:118px}.por b{font:400 28px/1 "Instrument Serif",Georgia,serif}
+.por div{min-width:118px}.por b{font:600 26px/1 "Space Grotesk",Inter,sans-serif}
 .por small{display:block;font-size:12px;color:var(--mut)}
 .phead{display:flex;justify-content:space-between;align-items:baseline}
 .steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
 .step{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:13px 16px;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;text-align:left;font-size:17px;line-height:1.5;cursor:pointer;align-items:start}
-.step .n{width:34px;height:34px;border-radius:50%;border:1px solid var(--mut);display:grid;place-items:center;font:400 20px/1 "Instrument Serif",Georgia,serif}
+.step .n{width:34px;height:34px;border-radius:50%;border:1px solid var(--mut);display:grid;place-items:center;font:600 16px/1 "Space Grotesk",Inter,sans-serif}
 .step.now{border-color:var(--acc);background:var(--tint)}.step.now .n{background:var(--acc);border-color:var(--acc);color:#fff}
-.step.done{color:var(--mut)}.step.done .n{background:var(--ink);border-color:var(--ink);color:var(--on)}
+.step{transition:opacity .2s,background-color .2s}
+.step.done{opacity:.45;background:var(--soft);border-color:var(--soft);color:var(--mut)}.step.done .n{background:var(--brand);border-color:var(--brand);color:var(--cream)}.step .n svg{width:16px;height:16px}
 .q{color:var(--acc);font-weight:600}
 .note{font-size:13px;color:var(--mut);margin:0}
 .tip{background:var(--soft);border-radius:14px;padding:14px 18px;font-size:14.5px}
-.tip em{font:italic 19px "Instrument Serif",Georgia,serif}
+.tip em{font:600 15px "Space Grotesk",Inter,sans-serif;font-style:normal;color:var(--acc)}
 </style>
 <style>
 .frm label{display:flex;flex-direction:column;gap:6px;font-weight:500;font-size:14px;margin-bottom:12px}
-.frm h2{font-size:26px;margin:26px 0 10px}
+.frm h2{font-size:22px;margin:26px 0 10px}
 .g2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px}
 .g5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .g3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
@@ -179,7 +184,7 @@ main{max-width:1240px;margin:auto;padding:30px 32px 80px}
 .hint{font-size:13.5px;color:var(--mut);margin:-4px 0 12px}
 .acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.acts.end{justify-content:flex-end;margin-top:26px}
 .pad{border-top:1px solid var(--ink);padding:18px 0 26px}
-.pad h2{font-size:28px;margin-bottom:10px}
+.pad h2{font-size:24px;margin-bottom:10px}
 .pad p{max-width:70ch}
 .howto{padding-left:22px;max-width:70ch}
 #ov{position:fixed;inset:0;background:rgba(0,0,0,.4);display:grid;place-items:center;padding:20px;z-index:10}
@@ -842,6 +847,7 @@ const NUMW=["Aucune","Une","Deux","Trois","Quatre","Cinq","Six","Sept","Huit","N
 const IC={
   l:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>',
   r:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
+  minus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>',
   plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
   ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
   ok3:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
@@ -1012,7 +1018,7 @@ semaine:{
   }
 },
 courses:{
-  shell:()=>'<div class="chead"><div>'+weekNav()+'<h1>Liste de courses</h1></div><div class="acts" style="align-items:flex-end"><div id="prog" class="prog" data-live></div><button class="btn out" data-act="copy">'+IC.copy+'Copier la liste</button></div></div><form id="addf" class="addf"><input id="mn" placeholder="Ajouter un article, par exemple du skyr" value="'+esc(S.draft.name)+'" aria-label="Article à ajouter"><input id="mq" placeholder="Quantité" value="'+esc(S.draft.qty)+'" aria-label="Quantité"><select id="ma" aria-label="Rayon">'+AISLES.map(([k,l])=>'<option value="'+k+'"'+(S.draft.a===k?" selected":"")+">"+l+"</option>").join("")+'</select><button class="btn ink">Ajouter</button></form><div id="list" data-live></div>',
+  shell:()=>'<div class="chead"><div>'+weekNav()+'<h1>Liste de courses</h1></div><div class="acts" style="align-items:flex-end"><div id="prog" class="prog" data-live></div><button class="btn out" data-act="copy">'+IC.copy+'Copier la liste</button></div></div><form id="addf" class="addf"><input id="mn" placeholder="Ajouter un article" value="'+esc(S.draft.name)+'" aria-label="Article à ajouter"><input id="mq" placeholder="Quantité" value="'+esc(S.draft.qty)+'" aria-label="Quantité"><select id="ma" aria-label="Rayon">'+AISLES.map(([k,l])=>'<option value="'+k+'"'+(S.draft.a===k?" selected":"")+">"+l+"</option>").join("")+'</select><button class="btn ink">Ajouter</button></form><div id="list" data-live></div>',
   fill(){
     fillWk();
     const R=recipes(),pk=picks(R),f=factor(),rows=buildRows(R,pk);
@@ -1029,13 +1035,13 @@ courses:{
   }
 },
 recettes:{
-  shell:()=>'<div class="sechead"><h1 style="font-size:42px">Recettes</h1><div class="acts"><label class="srch">'+IC.srch+'<input id="rq" type="search" placeholder="Recette ou ingrédient" value="'+esc(S.rq)+'" aria-label="Chercher une recette"></label><a class="btn ink" href="#e-nouveau">'+IC.plus+'Nouvelle recette</a></div></div><div id="rl" data-live></div>',
+  shell:()=>'<div class="sechead"><h1 style="font-size:38px">Recettes</h1><div class="acts"><label class="srch">'+IC.srch+'<input id="rq" type="search" placeholder="Recette ou ingrédient" value="'+esc(S.rq)+'" aria-label="Chercher une recette"></label><a class="btn ink" href="#e-nouveau">'+IC.plus+'Nouvelle recette</a></div></div><div id="rl" data-live></div>',
   fill(){
     const R=recipes(),pk=picks(R),all=sorted(R).filter(r=>match(r,S.rq));
     let h="";
     if(pk.length&&!S.rq)h+='<section style="margin-bottom:34px"><h2 class="lab" style="font:600 13px Inter,sans-serif;margin-bottom:12px">À cuisiner cette semaine</h2><div class="grid">'+pk.map(id=>card(R[id],true)).join("")+"</div></section>";
     const cs=[...COUNTRIES,...[...new Set(all.map(r=>r.country))].filter(c=>!COUNTRIES.includes(c))];
-    for(const c of cs){const xs=all.filter(r=>r.country===c);if(!xs.length)continue;h+='<section style="margin-bottom:34px"><h2 style="font-size:30px;padding-bottom:8px;border-bottom:1px solid var(--ink);margin-bottom:16px">'+esc(c||"Autre")+'</h2><div class="grid">'+xs.map(r=>card(r,pk.includes(r.id))).join("")+"</div></section>"}
+    for(const c of cs){const xs=all.filter(r=>r.country===c);if(!xs.length)continue;h+='<section style="margin-bottom:34px"><h2 style="font-size:24px;padding-bottom:8px;border-bottom:1px solid var(--ink);margin-bottom:16px">'+esc(c||"Autre")+'</h2><div class="grid">'+xs.map(r=>card(r,pk.includes(r.id))).join("")+"</div></section>"}
     $("#rl").innerHTML=h||'<p class="empty">Aucune recette ne correspond.</p>';
   }
 },
@@ -1047,12 +1053,12 @@ recipe:{
     const s=settings(),c=S.cook[r.id]||(S.cook[r.id]={f:null,i:[],s:[]}),f=c.f??factor(),on=picks(R).includes(r.id),kc=num(r.kcal,0),pr=num(r.p,0);
     const cur=r.steps.findIndex((t,i)=>!c.s.includes(i));
     box.innerHTML='<div class="rv"><aside class="rside"><span class="ill">'+art(r,"Illustration : "+r.name)+"</span>"
-    +(kc?'<div class="macros"><div><b>'+esc(r.kcal)+'</b><span>kcal</span></div><div><b class="a">'+esc(r.p)+' g</b><span>protéines</span></div><div><b>'+esc(r.g)+' g</b><span>glucides</span></div><div><b>'+esc(r.l)+' g</b><span>lipides</span></div></div><p class="per">'+esc(s.n1)+" "+Math.round(kc*s.c1)+" kcal · "+Math.round(pr*s.c1)+" g prot. — "+esc(s.n2)+" "+Math.round(kc*s.c2)+" kcal · "+Math.round(pr*s.c2)+" g prot.</p>":"")
+    +(kc?'<div class="macros"><div><b>'+esc(r.kcal)+'</b><span>kcal</span></div><div><b class="a">'+esc(r.p)+' g</b><span>protéines</span></div><div><b>'+esc(r.g)+' g</b><span>glucides</span></div><div><b>'+esc(r.l)+' g</b><span>lipides</span></div></div><p class="per">'+esc(s.n1)+" : "+Math.round(kc*s.c1)+" kcal, "+Math.round(pr*s.c1)+" g prot.<br>"+esc(s.n2)+" : "+Math.round(kc*s.c2)+" kcal, "+Math.round(pr*s.c2)+" g prot.</p>":"")
     +'<div class="ihead"><h2>Ingrédients</h2><span>pour '+fmtN(f)+' portions</span></div><ul class="ings">'+r.ing.map((g,i)=>g&&g.n?'<li><button class="ing'+(c.i.includes(i)?" done":"")+'" data-act="ing" data-i="'+i+'" aria-pressed="'+c.i.includes(i)+'"><b>'+esc(isTaste(g.q)?"selon goût":fmtQ(num(g.q,0)*f,g.u||""))+"</b><span>"+esc(g.n)+"</span></button></li>":"").join("")+"</ul></aside>"
     +'<section class="rmain"><div class="rmeta"><a class="back" href="#recettes">‹ Recettes</a><span>'+esc([r.country,r.time&&r.time+" min",r.use].filter(Boolean).join(" · "))+'</span><a class="btn" style="margin-left:auto;min-height:36px" href="#e-'+esc(r.id)+'">Modifier</a></div><h1>'+esc(r.name)+"</h1>"
-    +'<div class="ract"><div class="por"><button class="rnd k" data-act="f" data-d="-0.5" aria-label="Moins de portions">−</button><div><b>'+fmtN(f)+"</b> portions<small>"+(f===factor()?s.meals+" repas pour "+esc(s.n1)+" et "+esc(s.n2):'habituel : '+fmtN(factor())+' · <button class="lnk" style="padding:0;font-size:12px" data-act="freset">rétablir</button>')+'</small></div><button class="rnd k" data-act="f" data-d="0.5" aria-label="Plus de portions">+</button></div>'
+    +'<div class="ract"><div class="por"><button class="rnd k" data-act="f" data-d="-0.5" aria-label="Moins de portions">'+IC.minus+'</button><div><b>'+fmtN(f)+"</b> portions<small>"+(f===factor()?s.meals+" repas pour "+esc(s.n1)+" et "+esc(s.n2):'habituel : '+fmtN(factor())+' · <button class="lnk" style="padding:0;font-size:12px" data-act="freset">rétablir</button>')+'</small></div><button class="rnd k" data-act="f" data-d="0.5" aria-label="Plus de portions">'+IC.plus+'</button></div>'
     +'<button class="btn '+(on?"ink":"out")+'" data-act="pick" data-id="'+esc(r.id)+'" aria-pressed="'+on+'">'+(on?IC.ok+"Dans la semaine":IC.plus+"Ajouter à la semaine")+'</button><button class="btn" data-act="wake" aria-pressed="'+!!wl+'">'+(wl?"Écran maintenu allumé":"Garder l'écran allumé")+'</button></div>'
-    +'<div class="phead"><h2>Préparation</h2><span>'+c.s.length+" sur "+r.steps.length+' étapes faites</span></div><ol class="steps">'+r.steps.map((t,i)=>{const d=c.s.includes(i);return '<li><button class="step'+(d?" done":i===cur?" now":"")+'" data-act="step" data-i="'+i+'" aria-pressed="'+d+'"><span class="n">'+(i+1)+"</span><span>"+stepH(t,f)+"</span></button></li>"}).join("")+'</ol><p class="note">Les quantités en rouge suivent le nombre de portions. Touche une étape ou un ingrédient pour le cocher.</p>'
+    +'<div class="phead"><h2>Préparation</h2><span>'+c.s.length+" sur "+r.steps.length+' étapes faites</span></div><ol class="steps">'+r.steps.map((t,i)=>{const d=c.s.includes(i);return '<li><button class="step'+(d?" done":i===cur?" now":"")+'" data-act="step" data-i="'+i+'" aria-pressed="'+d+'" aria-label="Étape '+(i+1)+(d?", faite":"")+'"><span class="n">'+(d?IC.ok:(i+1))+"</span><span>"+stepH(t,f)+"</span></button></li>"}).join("")+'</ol><p class="note">Les quantités en rouge suivent le nombre de portions. Touche une étape ou un ingrédient pour le cocher.</p>'
     +(r.tip?'<div class="tip"><em>Astuce · </em>'+esc(r.tip)+"</div>":"")+"</section></div>";
   }
 },
@@ -1063,7 +1069,7 @@ edit:{
     const back=isNew?"#recettes":"#r-"+esc(rt.id),cs=[...COUNTRIES,"Autre"];if(r.country&&!cs.includes(r.country))cs.push(r.country);
     const fld=(id,l,v,a)=>"<label>"+l+'<input id="'+id+'" value="'+esc(v??"")+'" '+(a||"")+"></label>";
     const cur=illOf(r),opts=[["generic","Dessin générique"],...ORD.filter(id=>ILL_IDS.includes(id)).map(id=>[id,BUILTIN[id].name])];
-    return '<a class="back" href="'+back+'">‹ Retour</a><h1 style="font-size:42px;margin:8px 0 22px">'+(isNew?"Nouvelle recette":"Modifier la recette")+'</h1><form id="ef" class="frm" data-id="'+esc(isNew?"":rt.id)+'">'
+    return '<a class="back" href="'+back+'">‹ Retour</a><h1 style="font-size:38px;margin:8px 0 22px">'+(isNew?"Nouvelle recette":"Modifier la recette")+'</h1><form id="ef" class="frm" data-id="'+esc(isNew?"":rt.id)+'">'
     +'<div class="g2">'+fld("f-name","Nom",r.name,'required maxlength="80"')+'<label>Cuisine<select id="f-country">'+cs.map(c=>"<option"+(r.country===c?" selected":"")+">"+esc(c)+"</option>").join("")+"</select></label></div>"
     +'<div class="g5">'+fld("f-time","Temps (min)",r.time,'inputmode="numeric"')+fld("f-kcal","Kcal par portion",r.kcal,'inputmode="numeric"')+fld("f-p","Protéines (g)",r.p,'inputmode="numeric"')+fld("f-g","Glucides (g)",r.g,'inputmode="numeric"')+fld("f-l","Lipides (g)",r.l,'inputmode="numeric"')+"</div>"
     +fld("f-use","Idéal pour",r.use,'placeholder="Après la séance, batch cooking…" maxlength="80"')
@@ -1075,7 +1081,7 @@ edit:{
   }
 },
 reglages:{
-  shell:()=>'<h1 style="font-size:42px;margin-bottom:24px">Réglages</h1><section class="pad frm"><h2>Portions</h2><p>Une portion correspond aux quantités de base d\'une recette (environ 650 kcal et 45 g de protéines). Règle la part de chacun par repas.</p>'
+  shell:()=>'<h1 style="font-size:38px;margin-bottom:24px">Réglages</h1><section class="pad frm"><h2>Portions</h2><p>Une portion correspond aux quantités de base d\'une recette (environ 650 kcal et 45 g de protéines). Règle la part de chacun par repas.</p>'
     +'<div class="g3"><label>Prénom<input id="s-n1" maxlength="30"></label><label>Portion par repas<input id="s-c1" inputmode="decimal"></label></div>'
     +'<div class="g3"><label>Prénom<input id="s-n2" maxlength="30"></label><label>Portion par repas<input id="s-c2" inputmode="decimal"></label></div>'
     +'<div class="g3"><label>Repas par recette<input id="s-meals" inputmode="numeric"></label></div><p id="s-sum" data-live style="font-size:17px"></p><p class="hint">Repère : 1,2 pour un homme sportif en prise de masse, 0,9 pour une femme sportive. Ajuste après une semaine selon la faim et l\'évolution du poids.</p></section>'
