@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuisine de la semaine</title>
+<meta name="claude:search" content="Application de planification de repas pour iPad, façon livre de cuisine moderne : on choisit chaque semaine des recettes asiatiques (vietnamiennes, chinoises, thaïes, japonaises, coréennes) illustrées au trait, l'app en tire une liste de courses par rayon que l'on coche, ajuste et complète, puis affiche chaque recette en mode cuisine avec des quantités adaptées au nombre de portions. Fond blanc, encre noire, un accent rouge. Aussi appelée planificateur de menus, meal prep ou liste de courses partagée.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cuisine">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#141414;--mut:#6e6a65;--line:#e8e5e0;--soft:#f6f4f0;--paper:#fff;--acc:#c8321a;--tint:#fbf3f1;--ok:#2f7d4e;--on:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#141210;--ink:#f2eee9;--mut:#a39b94;--line:#2e2925;--soft:#1d1a17;--paper:#28231f;--acc:#ff6e5a;--tint:#2b1c18;--ok:#5cc28a;--on:#141210}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#141210;--ink:#f2eee9;--mut:#a39b94;--line:#2e2925;--soft:#1d1a17;--paper:#28231f;--acc:#ff6e5a;--tint:#2b1c18;--ok:#5cc28a;--on:#141210}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.06;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);min-height:46px;width:100%}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+a{color:var(--ink)}
+svg{display:block;width:100%;height:auto}
+.ser{font-family:"Instrument Serif",Georgia,serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{border-bottom:1px solid var(--line);background:var(--bg)}
+.top .in{max-width:1240px;margin:auto;padding:0 32px;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:8px 24px;flex-wrap:wrap}
+.brand{font-family:"Instrument Serif",Georgia,serif;font-size:28px;line-height:1;text-decoration:none}
+.tabs{display:flex;gap:28px;font-weight:500;overflow-x:auto}
+.tabs a{color:var(--mut);text-decoration:none;padding:24px 0 22px;border-bottom:2px solid transparent;white-space:nowrap}
+.tabs a.on{color:var(--ink);border-color:var(--acc)}
+.st{font-size:13px;color:var(--mut);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.st::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.st[data-s=loading]::before{background:#d9a400}.st[data-s=local]::before,.st[data-s=err]::before,.st[data-s=stale]::before,.st[data-s=ro]::before{background:var(--acc)}
+main{max-width:1240px;margin:auto;padding:30px 32px 80px}
+@media(max-width:700px){.top .in{padding:10px 18px}.tabs{gap:20px;order:3;width:100%}.tabs a{padding:10px 0}main{padding:22px 18px 70px}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-weight:500;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn.ink{background:var(--ink);border-color:var(--ink);color:var(--on)}
+.btn.out{border-color:var(--ink)}
+.btn.dng{color:var(--acc)}
+.btn svg,.rnd svg,.pk svg{width:17px;height:17px}
+.rnd{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--line);background:var(--bg);display:grid;place-items:center;cursor:pointer;padding:0;font-size:20px;line-height:1}
+.rnd.k{border-color:var(--ink)}
+.x{width:44px;height:44px;flex:none;border:0;background:none;color:var(--mut);font-size:22px;cursor:pointer;border-radius:50%;padding:0}
+.lnk{border:0;background:none;color:var(--acc);font-weight:500;cursor:pointer;padding:8px 0;text-decoration:underline;text-underline-offset:3px}
+.empty{color:var(--mut);background:var(--soft);border-radius:14px;padding:18px 20px;margin:0}
+.wk{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mut)}
+.ill{display:block;background:var(--soft);border-radius:14px;overflow:hidden}
+.ill svg{aspect-ratio:4/3}
+</style>
+<header class="top"><div class="in">
+<a class="brand" href="#semaine">Cuisine de la semaine</a>
+<nav class="tabs" aria-label="Sections"><a href="#semaine" data-v="semaine">Semaine</a><a href="#courses" data-v="courses">Courses</a><a href="#recettes" data-v="recettes">Recettes</a><a href="#reglages" data-v="reglages">Réglages</a></nav>
+<span id="st" class="st" data-s="loading" role="status">Synchronisation…</span>
+</div></header>
+
+<style>
+.wkgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:36px}
+@media(min-width:960px){.wkgrid{grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:44px}.wkside{position:sticky;top:16px;align-self:start}}
+.wkside{display:flex;flex-direction:column;gap:18px}
+.wkside h1{font-size:42px;letter-spacing:-.01em}
+.wkside h1 em{color:var(--acc)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:14px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+.stats b{display:block;font:400 30px/1 "Instrument Serif",Georgia,serif}
+.stats span{display:block;font-size:12px;color:var(--mut);margin-top:4px;line-height:1.3}
+.lab{font-size:13px;font-weight:600;margin:0 0 4px}
+.sl{list-style:none;margin:0;padding:0}
+.sl li{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.sib{flex:1;display:flex;align-items:center;gap:14px;border:0;background:none;padding:7px 0;text-align:left;cursor:pointer}
+.th{width:54px;height:54px;flex:none;border-radius:10px;background:var(--soft);overflow:hidden;display:grid;place-items:center}
+.th svg{width:76px;max-width:none}
+.sib b{display:block;font-weight:500}.sib small{display:block;font-size:13px;color:var(--mut)}
+.gocourses{margin-top:4px;height:52px;width:100%}
+.sechead{display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;margin-bottom:14px}
+.sechead h2{font-size:32px}
+.srch{width:260px;max-width:100%;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:0 16px;color:var(--mut);min-height:44px}
+.srch svg{width:16px;flex:none}
+.srch input{border:0;padding:0;min-height:42px;background:transparent;outline:none}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-weight:500;cursor:pointer}
+.chip.on{background:var(--ink);border-color:var(--ink);color:var(--on)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:24px 16px}
+.card{position:relative}
+.cb{display:flex;flex-direction:column;gap:2px;width:100%;border:0;background:none;padding:0 54px 0 0;text-align:left;cursor:pointer}
+.cb .ill{margin:0 -54px 8px 0}
+.cc{font-size:12px;color:var(--mut)}
+.cn{font:400 22px/1.1 "Instrument Serif",Georgia,serif}
+.cm{font-size:13px;color:var(--mut);margin-top:2px}
+.pk{position:absolute;right:0;bottom:0;width:44px;height:44px;border-radius:50%;border:1px solid var(--ink);background:var(--bg);display:grid;place-items:center;cursor:pointer;padding:0}
+.card.on .pk{background:var(--ink);color:var(--on)}
+.card.on .ill{box-shadow:inset 0 0 0 2px var(--ink)}
+</style>
+<style>
+.chead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 24px;flex-wrap:wrap}
+.chead h1{font-size:42px;margin-top:6px}
+.prog{width:300px;max-width:100%}
+.prog p{margin:0 0 8px;font-size:14px;color:var(--mut)}.prog b{font:400 26px/1 "Instrument Serif",Georgia,serif;color:var(--ink)}
+.pbar{height:4px;background:var(--line);border-radius:2px;overflow:hidden}.pbar span{display:block;height:100%;background:var(--acc)}
+.addf{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1.2fr) auto;gap:10px;padding:12px;background:var(--soft);border-radius:16px;margin:18px 0 22px}
+.addf input,.addf select{background:var(--bg);min-height:44px}
+.addf .btn{border-radius:10px}
+@media(max-width:700px){.addf{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.addf #mn{grid-column:1/-1}}
+.aisles{columns:4 230px;column-gap:28px}
+.aisle{break-inside:avoid;margin-bottom:22px}
+.aisle h2{font-size:21px;line-height:1.2;padding-bottom:6px;border-bottom:1px solid var(--ink);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.aisle h2 span{font:400 12px Inter,sans-serif;color:var(--mut)}
+.aisle ul,.rem{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:30px minmax(0,1fr) auto 32px;gap:6px;align-items:center;border-bottom:1px solid var(--line);font-size:14.5px}
+.ck{width:30px;height:40px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.ck span{width:19px;height:19px;border-radius:50%;border:1.5px solid var(--mut);display:grid;place-items:center}
+.ck svg{width:11px;color:var(--on)}
+.done .ck span{background:var(--ink);border-color:var(--ink)}
+.nm{padding:8px 0}
+.nm small{color:var(--mut);font-size:11.5px}
+.done .nm>span{text-decoration:line-through;color:var(--mut)}
+.qty{border:0;background:none;font-weight:500;font-variant-numeric:tabular-nums;cursor:pointer;padding:8px 2px;min-height:40px;text-align:right;max-width:130px}
+.done .qty{color:var(--mut)}
+.row .x{width:32px;height:40px;font-size:18px}
+.qin{width:120px;min-height:36px;padding:4px 8px;font-size:15px}
+.src{display:block;font-size:11.5px;color:var(--mut);margin-top:2px}
+.rem li{display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid var(--line)}
+</style>
+<style>
+.back{display:inline-flex;align-items:center;min-height:36px;font-weight:500;text-decoration:none}
+.rv{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+@media(min-width:960px){.rv{grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:48px}.rside{position:sticky;top:16px;align-self:start}}
+.rside{display:flex;flex-direction:column;gap:14px}
+.macros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:12px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+.macros b{display:block;font:400 26px/1 "Instrument Serif",Georgia,serif}.macros b.a{color:var(--acc)}
+.macros span{font-size:12px;color:var(--mut)}
+.per{font-size:13px;color:var(--mut);margin:-4px 0 0}
+.ihead{display:flex;justify-content:space-between;align-items:baseline;margin-top:6px}
+.ihead h2,.phead h2{font-size:26px}
+.ihead span,.phead span{font-size:13px;color:var(--mut)}
+.ings{list-style:none;margin:0;padding:0}
+.ing{width:100%;border:0;border-bottom:1px solid var(--line);background:none;display:grid;grid-template-columns:100px minmax(0,1fr);gap:10px;text-align:left;padding:7px 0;cursor:pointer;font-size:15.5px;align-items:baseline}
+.ing b{color:var(--acc);font-weight:600;font-variant-numeric:tabular-nums}
+.ing.done{opacity:.4}.ing.done span{text-decoration:line-through}
+.rmain{display:flex;flex-direction:column;gap:14px}
+.rmeta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mut)}
+.rmain h1{font-size:clamp(36px,4.4vw,50px);letter-spacing:-.01em}
+.ract{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.por{display:flex;align-items:center;gap:12px;padding-right:8px}
+.por div{min-width:118px}.por b{font:400 28px/1 "Instrument Serif",Georgia,serif}
+.por small{display:block;font-size:12px;color:var(--mut)}
+.phead{display:flex;justify-content:space-between;align-items:baseline}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.step{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:13px 16px;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;text-align:left;font-size:17px;line-height:1.5;cursor:pointer;align-items:start}
+.step .n{width:34px;height:34px;border-radius:50%;border:1px solid var(--mut);display:grid;place-items:center;font:400 20px/1 "Instrument Serif",Georgia,serif}
+.step.now{border-color:var(--acc);background:var(--tint)}.step.now .n{background:var(--acc);border-color:var(--acc);color:#fff}
+.step.done{color:var(--mut)}.step.done .n{background:var(--ink);border-color:var(--ink);color:var(--on)}
+.q{color:var(--acc);font-weight:600}
+.note{font-size:13px;color:var(--mut);margin:0}
+.tip{background:var(--soft);border-radius:14px;padding:14px 18px;font-size:14.5px}
+.tip em{font:italic 19px "Instrument Serif",Georgia,serif}
+</style>
+<style>
+.frm label{display:flex;flex-direction:column;gap:6px;font-weight:500;font-size:14px;margin-bottom:12px}
+.frm h2{font-size:26px;margin:26px 0 10px}
+.g2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px}
+.g5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.g3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:700px){.g2,.g5{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.illpick{display:grid;grid-template-columns:minmax(0,1fr) 160px;gap:16px;align-items:end}
+.illpick .ill{width:160px}
+.irow{display:grid;grid-template-columns:84px 120px minmax(0,1fr) 190px 44px;gap:8px;margin-bottom:8px;align-items:center}
+@media(max-width:760px){.irow{grid-template-columns:72px 110px minmax(0,1fr) 44px}.irow .ia{grid-column:1/-2}}
+.hint{font-size:13.5px;color:var(--mut);margin:-4px 0 12px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.acts.end{justify-content:flex-end;margin-top:26px}
+.pad{border-top:1px solid var(--ink);padding:18px 0 26px}
+.pad h2{font-size:28px;margin-bottom:10px}
+.pad p{max-width:70ch}
+.howto{padding-left:22px;max-width:70ch}
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.4);display:grid;place-items:center;padding:20px;z-index:10}
+#ov[hidden],#toast[hidden]{display:none}
+.dlg{background:var(--bg);border-radius:18px;padding:22px;max-width:520px;width:100%}
+.dlg textarea{min-height:320px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--on);padding:12px 18px;border-radius:12px;font-weight:500;z-index:11;max-width:calc(100% - 32px)}
+</style>
+<main id="view"></main>
+<div id="ov" hidden></div>
+<div id="toast" hidden role="status"></div>
+
+<script>
+/* Illustrations au trait des recettes : une composition SVG par recette.
+   illus(id, {ink, acc, paper, uid, label}) -> chaîne SVG (viewBox 400 x 300). */
+(function (root) {
+  let INK, ACC, PAPER, OUT, DEFS, UID, RND, CLIPN;
+  const F = (n) => Math.round(n * 10) / 10;
+  function hash(s) { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  const r = (a, b) => a + (b - a) * RND();
+  const push = (s) => OUT.push(s);
+  let CY0 = 0, CY1 = 0, KY = 1;
+  const Y = (y) => CY1 + (y - CY0) * KY;
+  const setMap = (a, b, k) => { CY0 = a; CY1 = b; KY = k; };
+  const unmap = () => setMap(0, 0, 1);
+  const raw = (fn) => { const sv = [CY0, CY1, KY]; unmap(); fn(); setMap(...sv); };
+  const ell = (cx, cy, rx, ry) => `M${F(cx - rx)} ${F(cy)}A${F(rx)} ${F(ry)} 0 1 0 ${F(cx + rx)} ${F(cy)}A${F(rx)} ${F(ry)} 0 1 0 ${F(cx - rx)} ${F(cy)}Z`;
+  function st(d, o = {}) {
+    push(`<path d="${d}" style="fill:${o.fill || 'none'};stroke:${o.stroke || INK}" stroke-width="${o.sw || 2}" stroke-linecap="round" stroke-linejoin="round"${o.op != null ? ` opacity="${o.op}"` : ''}${o.tr ? ` transform="${o.tr}"` : ''}/>`);
+  }
+  function fl(d, color, o = {}) { push(`<path d="${d}" style="fill:${color}"${o.op != null ? ` opacity="${o.op}"` : ''}${o.tr ? ` transform="${o.tr}"` : ''}/>`); }
+  const acc = (d, tr, op = 0.92) => fl(d, ACC, { op, tr: (tr ? tr + ' ' : '') + 'translate(2.4 2)' });
+  const g = (tr, fn) => { push(`<g transform="${tr}">`); fn(); push('</g>'); };
+  function clip(d, fn) { const id = UID + 'c' + (CLIPN++); DEFS.push(`<clipPath id="${id}"><path d="${d}"/></clipPath>`); push(`<g clip-path="url(#${id})">`); fn(); push('</g>'); }
+
+  function blobD(cx, cy, rx, ry, n, jit) {
+    const p = [];
+    for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2 + r(-0.15, 0.15), k = 1 - jit + 2 * jit * RND(); p.push([cx + Math.cos(a) * rx * k, cy + Math.sin(a) * ry * k]); }
+    const m = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    let s = m(p[n - 1], p[0]), d = `M${F(s[0])} ${F(s[1])}`;
+    for (let i = 0; i < n; i++) { const q = p[i], e = m(p[i], p[(i + 1) % n]); d += `Q${F(q[0])} ${F(q[1])} ${F(e[0])} ${F(e[1])}`; }
+    return d + 'Z';
+  }
+
+  /* Contenants */
+  function bowl(cx, cy, rx, ry, depth, wash) {
+    st(`M${F(cx - rx * 0.3)} ${F(cy + depth - 2)}L${F(cx - rx * 0.27)} ${F(cy + depth + 11)}L${F(cx + rx * 0.27)} ${F(cy + depth + 11)}L${F(cx + rx * 0.3)} ${F(cy + depth - 2)}`, { fill: PAPER });
+    st(`M${cx - rx} ${cy}C${F(cx - rx + 4)} ${F(cy + depth * 0.75)} ${F(cx - rx * 0.42)} ${cy + depth} ${cx} ${cy + depth}C${F(cx + rx * 0.42)} ${cy + depth} ${F(cx + rx - 4)} ${F(cy + depth * 0.75)} ${cx + rx} ${cy}Z`, { fill: PAPER });
+    st(`M${F(cx - rx + 7)} ${F(cy + depth * 0.32)}Q${cx} ${F(cy + depth * 0.32 + ry * 1.25)} ${F(cx + rx - 7)} ${F(cy + depth * 0.32)}`, { sw: 1.2 });
+    st(ell(cx, cy, rx, ry), { fill: PAPER });
+    const s = { cx, cy: cy + 1.5, rx: rx - 7, ry: ry - 5.5 };
+    s.d = ell(s.cx, s.cy, s.rx, s.ry);
+    if (wash) fl(s.d, ACC, { op: wash });
+    return s;
+  }
+  function rimLine(s) { unmap(); st(s.d, { sw: 1.3 }); }
+  function plate(cx, cy, rx, ry) {
+    st(ell(cx, cy + 6, rx, ry), { fill: PAPER });
+    st(ell(cx, cy, rx, ry), { fill: PAPER });
+    st(ell(cx, cy + 1, rx * 0.72, ry * 0.68), { sw: 1.1 });
+  }
+  function dip(cx, cy, rr, wash, extra) {
+    const s = bowl(cx, cy, rr, rr * 0.3, rr * 0.75, wash);
+    if (extra) clip(s.d, extra);
+    rimLine(s);
+  }
+
+  /* Ingrédients */
+  function noodles(x0, x1, y, n, dy, amp, sw = 1.6, thick) {
+    for (let i = 0; i < n; i++) {
+      const yy = Y(y + i * dy) + r(-1.5, 1.5), steps = 8, step = (x1 - x0) / steps;
+      let d = `M${F(x0)} ${F(yy)}`;
+      for (let k = 0; k < steps; k++) d += `Q${F(x0 + step * (k + 0.5))} ${F(yy + (k % 2 ? amp : -amp) * r(0.6, 1.2))} ${F(x0 + step * (k + 1))} ${F(yy)}`;
+      if (thick) { st(d, { sw: thick }); st(d, { sw: thick - 2.8, stroke: PAPER }); } else st(d, { sw });
+    }
+  }
+  function grains(cx, cy, rx, ry, n) { cy = Y(cy); ry *= KY;
+    let d = '';
+    for (let i = 0; i < n; i++) { const a = r(0, 6.283), k = Math.sqrt(RND()), x = cx + Math.cos(a) * rx * k, y = cy + Math.sin(a) * ry * k, t = r(0, 3.14), l = 2.6; d += `M${F(x - Math.cos(t) * l)} ${F(y - Math.sin(t) * l)}L${F(x + Math.cos(t) * l)} ${F(y + Math.sin(t) * l)}`; }
+    st(d, { sw: 1.2 });
+  }
+  function rice(cx, cy, w, h) { cy = Y(cy);
+    st(`M${F(cx - w / 2)} ${cy}C${F(cx - w / 2 + 4)} ${F(cy - h * 1.25)} ${F(cx + w / 2 - 4)} ${F(cy - h * 1.25)} ${F(cx + w / 2)} ${cy}Q${cx} ${F(cy + h * 0.28)} ${F(cx - w / 2)} ${cy}Z`, { fill: PAPER });
+    let d = '';
+    for (let i = 0; i < Math.round(w * h / 140); i++) {
+      const u = r(-0.78, 0.78), x = cx + u * w / 2, top = cy - h * 0.9 * (1 - u * u), y = r(top + 4, cy - 2);
+      if (y < top + 3) continue; const t = r(0, 3.14), l = 2.6;
+      d += `M${F(x - Math.cos(t) * l)} ${F(y - Math.sin(t) * l)}L${F(x + Math.cos(t) * l)} ${F(y + Math.sin(t) * l)}`;
+    }
+    st(d, { sw: 1.15 });
+  }
+  function slice(cx, cy, rx, ry, ang, glaze) { cy = Y(cy);
+    g(`translate(${F(cx)} ${F(cy)}) rotate(${F(ang)})`, () => {
+      const d = blobD(0, 0, rx, ry, 8, 0.1);
+      if (glaze) acc(d);
+      st(d, { fill: glaze ? 'none' : PAPER });
+      st(`M${F(-rx * 0.55)} ${F(-ry * 0.15)}Q0 ${F(ry * 0.45)} ${F(rx * 0.55)} ${F(-ry * 0.1)}`, { sw: 1 });
+    });
+  }
+  function piece(cx, cy, rr, glaze) { cy = Y(cy);
+    const d = blobD(cx, cy, rr, rr * 0.82, 7, 0.22);
+    if (glaze) acc(d); st(d, { fill: glaze ? 'none' : PAPER });
+    st(`M${F(cx - rr * 0.4)} ${F(cy - rr * 0.2)}q${F(rr * 0.3)} ${F(-rr * 0.25)} ${F(rr * 0.6)} ${F(-rr * 0.1)}`, { sw: 1 });
+  }
+  function shrimp(cx, cy, s, ang) { cy = Y(cy);
+    g(`translate(${F(cx)} ${F(cy)}) rotate(${F(ang)})`, () => {
+      const R = s, q = s * 0.5, a1 = -2.4, a2 = 2.2, P = (rad, a) => `${F(rad * Math.cos(a))} ${F(rad * Math.sin(a))}`;
+      const d = `M${P(R, a1)}A${R} ${R} 0 1 1 ${P(R, a2)}L${P(q, a2)}A${F(q)} ${F(q)} 0 1 0 ${P(q, a1)}Z`;
+      acc(d); st(d, { sw: 1.6 });
+      let seg = ''; for (let i = 1; i <= 4; i++) { const a = a1 + ((a2 + 6.283 - a1) % 6.283) * i / 5; seg += `M${P(q, a)}L${P(R, a)}`; }
+      st(seg, { sw: 1 });
+      const m = (R + q) / 2, t1 = `${F(m * Math.cos(a1 - 0.5) * 1.25)} ${F(m * Math.sin(a1 - 0.5) * 1.25)}`;
+      st(`M${P(R, a1)}L${t1}L${P(q, a1)}`, { sw: 1.4, fill: PAPER });
+    });
+  }
+  function egg(cx, cy, rr) { cy = Y(cy);
+    st(blobD(cx, cy, rr, rr * 0.72, 9, 0.18), { fill: PAPER });
+    const y = `M${F(cx - rr * 0.36 + 3)} ${F(cy - 2)}` ; void y;
+    fl(ell(cx + 3, cy - 2, rr * 0.36, rr * 0.3), ACC);
+    st(ell(cx + 3, cy - 2, rr * 0.36, rr * 0.3), { sw: 1.6 });
+  }
+  function leaf(x, y, len, ang, w = 0.34) { y = Y(y);
+    g(`translate(${F(x)} ${F(y)}) rotate(${F(ang)})`, () => {
+      st(`M0 0Q${F(len * 0.5)} ${F(-len * w)} ${F(len)} 0Q${F(len * 0.5)} ${F(len * w)} 0 0Z`, { fill: PAPER, sw: 1.5 });
+      st(`M${F(len * 0.08)} 0L${F(len * 0.82)} 0M${F(len * 0.35)} 0l${F(len * 0.12)} ${F(-len * 0.13)}M${F(len * 0.55)} 0l${F(len * 0.1)} ${F(len * 0.12)}`, { sw: 0.9 });
+    });
+  }
+  function sprig(x, y, ang, s = 1) { y = Y(y);
+    g(`translate(${F(x)} ${F(y)}) rotate(${F(ang)}) scale(${s})`, () => {
+      st('M0 0Q14 -2 30 -6', { sw: 1.4 });
+      raw(() => { leaf(18, -4, 13, -50); leaf(24, -5, 12, 35); leaf(29, -6, 14, -8); });
+    });
+  }
+  function rings(cx, cy, sx, sy, n, sz = 4) { cy = Y(cy); sy *= KY;
+    for (let i = 0; i < n; i++) { const x = cx + r(-sx, sx), y = cy + r(-sy, sy), a = r(0, 180); g(`translate(${F(x)} ${F(y)}) rotate(${F(a)})`, () => { st(ell(0, 0, sz, sz * 0.72), { sw: 1.3, fill: PAPER }); if (RND() > 0.4) st(ell(0, 0, sz * 0.45, sz * 0.32), { sw: 0.9 }); }); }
+  }
+  function chili(cx, cy, sx, sy, n, sz = 4.6) { cy = Y(cy); sy *= KY;
+    for (let i = 0; i < n; i++) { const x = cx + r(-sx, sx), y = cy + r(-sy, sy); fl(ell(x, y, sz, sz * 0.85), ACC); st(ell(x, y, sz, sz * 0.85), { sw: 1.2 }); st(`M${F(x - 1.2)} ${F(y)}h0.1M${F(x + 1.4)} ${F(y + 0.8)}h0.1`, { sw: 1.6 }); }
+  }
+  function pod(x, y, ang, len = 46) { y = Y(y);
+    g(`translate(${F(x)} ${F(y)}) rotate(${F(ang)})`, () => {
+      const d = `M0 -5Q${F(len * 0.5)} -8 ${len} 2Q${F(len * 0.5)} 4 0 5Z`;
+      acc(d); st(d, { sw: 1.6 });
+      st('M0 -4Q-6 -4 -10 -9M0 0L-5 0', { sw: 1.4 });
+    });
+  }
+  function lime(x, y, rr, ang) { y = Y(y);
+    g(`translate(${F(x)} ${F(y)}) rotate(${F(ang)})`, () => {
+      st(`M${-rr} 0A${rr} ${rr} 0 0 1 ${rr} 0Z`, { fill: PAPER });
+      const i = rr - 4; st(`M${-i} 0A${i} ${i} 0 0 1 ${i} 0`, { sw: 1 });
+      let d = ''; for (const a of [-150, -115, -80, -45]) { const t = a * Math.PI / 180; d += `M0 -1L${F(Math.cos(t) * (i - 1))} ${F(Math.sin(t) * (i - 1))}`; }
+      st(d, { sw: 0.9 });
+    });
+  }
+  function sprouts(cx, cy, sx, sy, n) { cy = Y(cy); sy *= KY;
+    for (let i = 0; i < n; i++) { const x = cx + r(-sx, sx), y = cy + r(-sy, sy), a = r(-40, 40) + (RND() > 0.5 ? 180 : 0); g(`translate(${F(x)} ${F(y)}) rotate(${F(a)})`, () => { st('M0 0q7 -5 16 -2', { sw: 1.3 }); st(ell(-1, 0.5, 2.8, 1.9), { sw: 1.1, fill: PAPER }); }); }
+  }
+  function broccoli(cx, cy, s) { cy = Y(cy);
+    st(`M${F(cx - 5)} ${F(cy + s * 1.05)}L${F(cx - 3)} ${F(cy + s * 0.2)}M${F(cx + 5)} ${F(cy + s * 1.05)}L${F(cx + 3)} ${F(cy + s * 0.2)}M${F(cx - 5)} ${F(cy + s * 1.05)}L${F(cx + 5)} ${F(cy + s * 1.05)}`, { sw: 1.4, fill: PAPER });
+    for (const [dx, dy] of [[-0.55, 0.05], [0.55, 0.05], [-0.3, -0.4], [0.3, -0.4], [0, 0.1]]) st(ell(cx + dx * s, cy + dy * s, s * 0.42, s * 0.38), { fill: PAPER, sw: 1.5 });
+    let d = ''; for (let i = 0; i < 9; i++) { const x = cx + r(-s * 0.7, s * 0.7), y = cy + r(-s * 0.6, s * 0.2); d += `M${F(x)} ${F(y)}h0.1`; } st(d, { sw: 1.8 });
+  }
+  function strip(x, y, len, ang, w, curv, accent) { y = Y(y);
+    g(`translate(${F(x)} ${F(y)}) rotate(${F(ang)})`, () => {
+      const d = `M0 0Q${F(len / 2)} ${F(-curv)} ${len} 0L${len} ${w}Q${F(len / 2)} ${F(w - curv)} 0 ${w}Z`;
+      if (accent) acc(d); st(d, { sw: 1.4, fill: accent ? 'none' : PAPER });
+    });
+  }
+  function cube(cx, cy, s) { cy = Y(cy);
+    const k = s * 0.87, P = (x, y) => `${F(cx + x)} ${F(cy + y)}`;
+    st(`M${P(0, -s)}L${P(k, -s / 2)}L${P(0, 0)}L${P(-k, -s / 2)}Z`, { fill: PAPER, sw: 1.4 });
+    st(`M${P(-k, -s / 2)}L${P(0, 0)}L${P(0, s)}L${P(-k, s / 2)}Z`, { fill: PAPER, sw: 1.4 });
+    st(`M${P(0, 0)}L${P(k, -s / 2)}L${P(k, s / 2)}L${P(0, s)}Z`, { fill: PAPER, sw: 1.4 });
+    st(`M${P(k * 0.5, s * 0.05)}l0 ${F(s * 0.45)}`, { sw: 0.8 });
+  }
+  function chopsticks(x1, y1, x2, y2) {
+    const L = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / L, uy = (y2 - y1) / L, nx = -uy, ny = ux;
+    for (const o of [0, 11]) {
+      const ax = x1 + nx * o, ay = y1 + ny * o, bx = x2 + nx * o * 0.55 + ux * o * 0.6, by = y2 + ny * o * 0.55 + uy * o * 0.6;
+      st(`M${F(ax + nx * 3.4)} ${F(ay + ny * 3.4)}L${F(bx + nx * 1.5)} ${F(by + ny * 1.5)}L${F(bx - nx * 1.5)} ${F(by - ny * 1.5)}L${F(ax - nx * 3.4)} ${F(ay - ny * 3.4)}Z`, { fill: PAPER, sw: 1.5 });
+    }
+  }
+  function anise(x, y, rr, ang) {
+    g(`translate(${F(x)} ${F(y)}) rotate(${F(ang)})`, () => {
+      for (let i = 0; i < 8; i++) g(`rotate(${i * 45})`, () => { st(`M0 0Q${F(rr * 0.35)} ${F(-rr * 0.24)} ${rr} 0Q${F(rr * 0.35)} ${F(rr * 0.24)} 0 0Z`, { fill: PAPER, sw: 1.2 }); st(`M${F(rr * 0.5)} 0h0.1`, { sw: 2.4 }); });
+      st(ell(0, 0, rr * 0.16, rr * 0.16), { fill: PAPER, sw: 1.2 });
+    });
+  }
+  function steam(cx, y, n = 3) {
+    for (let i = 0; i < n; i++) { const x = cx + (i - (n - 1) / 2) * 24 + r(-3, 3); st(`M${F(x)} ${y}C${F(x - 8)} ${y - 12} ${F(x + 8)} ${y - 22} ${F(x)} ${y - 34}C${F(x - 8)} ${y - 46} ${F(x + 6)} ${y - 54} ${F(x)} ${y - 62}`, { sw: 1.3, op: 0.45 }); }
+  }
+  function fillet(cx, cy, w, h, ang) { cy = Y(cy);
+    g(`translate(${F(cx)} ${F(cy)}) rotate(${F(ang)})`, () => {
+      st(`M${F(-w / 2)} 0C${F(-w / 2)} ${F(-h * 0.95)} ${F(w * 0.3)} ${F(-h * 0.75)} ${F(w / 2)} ${F(-h * 0.1)}C${F(w * 0.35)} ${F(h * 0.6)} ${F(-w * 0.2)} ${F(h * 0.7)} ${F(-w / 2)} 0Z`, { fill: PAPER });
+      let d = ''; for (let i = 1; i < 6; i++) { const x = -w / 2 + (w * i) / 6; d += `M${F(x)} ${F(-h * 0.42)}q7 ${F(h * 0.3)} 0 ${F(h * 0.6)}`; } st(d, { sw: 1 });
+    });
+  }
+  function jul(cx, cy, sx, sy, n, len, ang, color, sw = 1.6) { cy = Y(cy); sy *= KY;
+    let d = ''; for (let i = 0; i < n; i++) { const x = cx + r(-sx, sx), y = cy + r(-sy, sy), a = (ang + r(-22, 22)) * Math.PI / 180, l = len * r(0.7, 1.2); d += `M${F(x)} ${F(y)}l${F(Math.cos(a) * l)} ${F(Math.sin(a) * l)}`; }
+    st(d, { sw, stroke: color === 'acc' ? ACC : INK });
+  }
+  function shreds(cx, cy, sx, sy, n, color, sw = 1.2) { cy = Y(cy); sy *= KY;
+    let d = ''; for (let i = 0; i < n; i++) { const x = cx + r(-sx, sx), y = cy + r(-sy, sy), l = r(14, 26), c = r(-6, 6); d += `M${F(x)} ${F(y)}q${F(l / 2)} ${F(c)} ${F(l)} ${F(r(-3, 3))}`; }
+    st(d, { sw, stroke: color === 'acc' ? ACC : INK });
+  }
+  function pave(cx, cy, w, h, ang) { cy = Y(cy);
+    g(`translate(${F(cx)} ${F(cy)}) rotate(${F(ang)})`, () => {
+      const a = w / 2, b = h / 2, k = 9, d = `M${-a + k} ${-b}H${a - k}Q${a} ${-b} ${a} ${-b + k}V${b - k}Q${a} ${b} ${a - k} ${b}H${-a + k}Q${-a} ${b} ${-a} ${b - k}V${-b + k}Q${-a} ${-b} ${-a + k} ${-b}Z`;
+      acc(d); st(d, {});
+      let s = ''; for (let i = 0; i < 5; i++) { const x = -a + 10 + i * (w - 20) / 4; s += `M${F(x - 5)} ${F(-b + 5)}q6 ${F(b)} 10 ${F(h - 10)}`; } st(s, { sw: 1, stroke: PAPER });
+    });
+  }
+  function pakchoi(x, y, len, ang) { y = Y(y);
+    g(`translate(${F(x)} ${F(y)}) rotate(${F(ang)})`, () => {
+      st(`M0 -4Q${F(len * 0.25)} -5 ${F(len * 0.45)} -7Q${F(len * 0.78)} ${F(-len * 0.3)} ${len} 0Q${F(len * 0.78)} ${F(len * 0.3)} ${F(len * 0.45)} 7Q${F(len * 0.25)} 5 0 4Z`, { fill: PAPER, sw: 1.5 });
+      st(`M2 0L${F(len * 0.9)} 0M${F(len * 0.6)} 0l${F(len * 0.12)} ${F(-len * 0.12)}M${F(len * 0.7)} 0l${F(len * 0.1)} ${F(len * 0.11)}`, { sw: 0.9 });
+    });
+  }
+  function carrot(cx, cy, rr) { cy = Y(cy); fl(ell(cx, cy, rr, rr * 0.8), ACC); st(ell(cx, cy, rr, rr * 0.8), { sw: 1.3 }); st(ell(cx, cy, rr * 0.42, rr * 0.34), { sw: 0.9 }); }
+  function mushroom(cx, cy, s, ang) { cy = Y(cy);
+    g(`translate(${F(cx)} ${F(cy)}) rotate(${F(ang)})`, () => {
+      st(`M${F(-s * 0.3)} 0L${F(-s * 0.26)} ${F(s * 0.75)}Q0 ${F(s * 0.85)} ${F(s * 0.26)} ${F(s * 0.75)}L${F(s * 0.3)} 0`, { fill: PAPER, sw: 1.4 });
+      st(`M${-s} 0A${s} ${F(s * 0.8)} 0 0 1 ${s} 0Q0 ${F(s * 0.25)} ${-s} 0Z`, { fill: PAPER, sw: 1.5 });
+    });
+  }
+  function nuts(cx, cy, sx, sy, n) { cy = Y(cy); sy *= KY; for (let i = 0; i < n; i++) st(blobD(cx + r(-sx, sx), cy + r(-sy, sy), 2.8, 2.3, 5, 0.3), { fill: PAPER, sw: 1 }); }
+  function mince(cx, cy, rx, ry, n) { cy = Y(cy); ry *= KY;
+    for (let i = 0; i < n; i++) { const a = r(0, 6.283), k = Math.sqrt(RND()); st(blobD(cx + Math.cos(a) * rx * k, cy + Math.sin(a) * ry * k, 4, 3.4, 6, 0.3), { fill: PAPER, sw: 1.1 }); }
+  }
+  function dots(cx, cy, sx, sy, n, color, sw = 2) { cy = Y(cy); sy *= KY; let d = ''; for (let i = 0; i < n; i++) d += `M${F(cx + r(-sx, sx))} ${F(cy + r(-sy, sy))}h0.1`; st(d, { sw, stroke: color === 'acc' ? ACC : INK }); }
+  function roll(cx, cy, len, rr, ang) { cy = Y(cy);
+    g(`translate(${F(cx)} ${F(cy)}) rotate(${F(ang)})`, () => {
+      const a = len / 2, d = `M${-a} ${-rr}H${a}A${rr} ${rr} 0 0 1 ${a} ${rr}H${-a}A${rr} ${rr} 0 0 1 ${-a} ${-rr}Z`;
+      st(d, { fill: PAPER });
+      for (const x of [-a * 0.55, a * 0.05, a * 0.6]) { const s = `M${F(x - 11)} ${F(rr * 0.35)}A11 11 0 0 1 ${F(x + 11)} ${F(rr * 0.35)}L${F(x + 5)} ${F(rr * 0.35)}A5 5 0 0 0 ${F(x - 5)} ${F(rr * 0.35)}Z`; acc(s, '', 0.8); st(s, { sw: 1.1 }); }
+      st(`M${-a} ${F(-rr * 0.25)}Q${F(-a * 0.5)} ${F(-rr * 0.6)} 0 ${F(-rr * 0.3)}T${a} ${F(-rr * 0.35)}`, { sw: 1 });
+      st(`M${F(-a + 6)} ${-rr + 1}Q${F(-a - 4)} 0 ${F(-a + 6)} ${rr - 1}M${F(a - 6)} ${-rr + 1}Q${F(a + 4)} 0 ${F(a - 6)} ${rr - 1}`, { sw: 1 });
+    });
+  }
+  function kimbap(cx, cy, rr) { cy = Y(cy);
+    st(ell(cx, cy, rr, rr * 0.82), { fill: PAPER, sw: 3.4 });
+    raw(() => grains(cx, cy, rr * 0.7, rr * 0.56, 12));
+    fl(`M${F(cx - 4)} ${F(cy - 5)}h8v7h-8Z`, ACC); st(`M${F(cx - 4)} ${F(cy - 5)}h8v7h-8Z`, { sw: 1 });
+    st(`M${F(cx - 9)} ${F(cy + 3)}h6v5h-6Z`, { sw: 1, fill: PAPER }); st(`M${F(cx + 4)} ${F(cy + 3)}q3 -3 6 0`, { sw: 1.4 });
+  }
+  function lettuce(cx, cy, w, h, ang) { cy = Y(cy);
+    g(`translate(${F(cx)} ${F(cy)}) rotate(${F(ang)})`, () => { st(blobD(0, 0, w / 2, h / 2, 14, 0.12), { fill: PAPER, sw: 1.5 }); st(`M${F(-w * 0.4)} 0Q0 ${F(h * 0.1)} ${F(w * 0.4)} ${F(-h * 0.05)}`, { sw: 0.9 }); });
+  }
+  function scramble(cx, cy, rr) { cy = Y(cy); st(blobD(cx, cy, rr, rr * 0.7, 9, 0.25), { fill: PAPER, sw: 1.5 }); st(`M${F(cx - rr * 0.4)} ${F(cy)}q${F(rr * 0.2)} ${F(-rr * 0.3)} ${F(rr * 0.45)} 0`, { sw: 0.9 }); }
+  function tomato(cx, cy, rr, ang) { cy = Y(cy);
+    g(`translate(${F(cx)} ${F(cy)}) rotate(${F(ang)})`, () => { const d = `M${-rr} 0A${rr} ${rr} 0 0 1 ${rr} 0Q0 ${F(rr * 0.4)} ${-rr} 0Z`; acc(d); st(d, { sw: 1.4 }); st(`M${F(-rr * 0.4)} ${F(-rr * 0.3)}h0.1M0 ${F(-rr * 0.45)}h0.1M${F(rr * 0.4)} ${F(-rr * 0.3)}h0.1`, { sw: 2 }); });
+  }
+  function cucumber(cx, cy, rr) { cy = Y(cy); st(ell(cx, cy, rr, rr * 0.8), { fill: PAPER, sw: 1.4 }); st(ell(cx, cy, rr * 0.72, rr * 0.58), { sw: 0.9 }); st(`M${cx} ${F(cy - rr * 0.3)}v${F(rr * 0.6)}M${F(cx - rr * 0.3)} ${cy}h${F(rr * 0.6)}`, { sw: 0.9 }); }
+  function bean(cx, cy, len, ang) { cy = Y(cy); g(`translate(${F(cx)} ${F(cy)}) rotate(${F(ang)})`, () => st(`M${-len / 2} -3H${len / 2}A3 3 0 0 1 ${len / 2} 3H${-len / 2}A3 3 0 0 1 ${-len / 2} -3Z`, { fill: PAPER, sw: 1.3 })); }
+  function eggplant(cx, cy, rr) { cy = Y(cy); st(ell(cx, cy, rr, rr * 0.8), { fill: PAPER, sw: 1.4 }); st(ell(cx, cy, rr * 0.75, rr * 0.6), { sw: 0.8 }); raw(() => dots(cx, cy, rr * 0.4, rr * 0.3, 5, 'ink', 1.8)); }
+  function grass(cx, cy, len, ang) { cy = Y(cy); g(`translate(${F(cx)} ${F(cy)}) rotate(${F(ang)})`, () => { st(`M${-len / 2} -4H${len / 2}V4H${-len / 2}Z`, { fill: PAPER, sw: 1.3 }); st(`M${F(-len / 6)} -4v8M${F(len / 6)} -4v8`, { sw: 0.8 }); }); }
+  function zigzag(x0, y0, x1, y1, n) { y0 = Y(y0); y1 = Y(y1); let d = `M${x0} ${y0}`; for (let i = 1; i <= n; i++) { const t = i / n; d += `L${F(x0 + (x1 - x0) * t + (i % 2 ? 7 : -7))} ${F(y0 + (y1 - y0) * t + (i % 2 ? -6 : 6))}`; } st(d, { sw: 2.6, stroke: ACC }); }
+  function mound(cx, cy, rx, ry, fn) { cy = Y(cy); ry *= KY; const d = blobD(cx, cy, rx, ry, 12, 0.08); st(d, { fill: PAPER, sw: 1.4 }); clip(d, fn); st(d, { sw: 1.4 }); }
+
+  function pool(cx, cy, rx, ry, op, edge) { const d = blobD(cx, Y(cy), rx, ry * KY, 12, 0.09); fl(d, ACC, { op }); if (edge) st(d, { sw: 1.2 }); }
+  function patty(x, y) { y = Y(y); st(blobD(x, y, 22, 15, 9, 0.15), { fill: PAPER }); st(`M${x - 12} ${F(y - 5)}l8 9M${x - 4} ${F(y - 8)}l9 11M${x + 5} ${F(y - 8)}l8 10`, { sw: 1 }); }
+  function omelette(cx, cy, rx, ry) { cy = Y(cy); st(blobD(cx, cy, rx, ry * KY, 18, 0.1), { fill: PAPER }); }
+
+  /* Compositions : bol centré (200, 128), assiette (200, 172). */
+  const BOWL = (wash) => { const s = bowl(200, 116, 128, 46, 100, wash); setMap(127.5, s.cy, s.ry / 29.5); return s; };
+  const PLATE = (rx) => { plate(200, 168, rx, 58); setMap(172, 168, 58 / 46); };
+  const C = {
+    pho() {
+      const s = BOWL(0.1);
+      clip(s.d, () => { noodles(80, 300, 116, 5, 7, 3, 1.5); slice(232, 120, 25, 10, -12); slice(198, 132, 26, 11, 12); slice(170, 116, 22, 9, -24); slice(258, 136, 22, 9, 22); sprouts(140, 132, 18, 6, 6); rings(214, 110, 30, 6, 7); chili(150, 112, 14, 5, 3); leaf(112, 124, 22, -25); leaf(118, 120, 18, 30); });
+      rimLine(s); steam(196, 64); chopsticks(392, 40, 244, 98);
+      lime(72, 262, 22, -12); anise(332, 262, 15, 8); sprig(104, 284, -8, 1.1);
+    },
+    goicuon() {
+      PLATE(168);
+      roll(160, 150, 130, 18, -10); roll(200, 168, 130, 18, -10); roll(240, 186, 130, 18, -10);
+      unmap(); dip(340, 254, 30, 0.5, () => { nuts(340, 252, 14, 3, 6); chili(330, 254, 6, 2, 1, 3.5); });
+      leaf(46, 238, 28, -150); leaf(58, 252, 22, 170); leaf(80, 274, 18, -120);
+    },
+    bunbo() {
+      const s = BOWL(0);
+      clip(s.d, () => { noodles(76, 320, 110, 6, 7, 3, 1.4); lettuce(122, 124, 70, 30, -10); leaf(150, 108, 24, -20); leaf(270, 132, 22, 160); slice(212, 118, 24, 9, -10, true); slice(240, 128, 24, 9, 14, true); slice(190, 132, 22, 8, 25, true); jul(160, 132, 18, 5, 10, 10, 20, 'acc', 1.8); nuts(228, 108, 18, 5, 8); });
+      rimLine(s); chopsticks(392, 40, 244, 98);
+      dip(330, 258, 28, 0.28, () => chili(330, 258, 12, 3, 3, 3.5)); sprig(64, 270, -15, 1.1);
+    },
+    gakho() {
+      PLATE(162);
+      pakchoi(348, 174, 64, 186); pakchoi(342, 190, 58, 170);
+      pool(258, 176, 62, 18, 0.3);
+      rice(140, 182, 118, 46);
+      piece(240, 170, 16, true); piece(272, 164, 15, true); piece(296, 178, 14, true); piece(258, 188, 15, true); piece(226, 186, 13, true);
+      jul(262, 170, 30, 10, 10, 9, -30, 'ink', 1.3); rings(270, 176, 28, 9, 6, 3.4);
+      unmap(); sprig(70, 270, -10, 1.1);
+    },
+    cahoi() {
+      PLATE(162);
+      pakchoi(350, 172, 62, 188); pakchoi(344, 190, 56, 168);
+      pool(262, 178, 66, 18, 0.3);
+      rice(132, 182, 112, 44);
+      pave(262, 168, 96, 50, -7); rings(262, 162, 30, 10, 5, 3.6); dots(262, 168, 36, 14, 8, 'ink', 1.8);
+    },
+    goiga() {
+      const s = bowl(200, 118, 130, 46, 96, 0); setMap(129.5, s.cy, s.ry / 30.5);
+      clip(s.d, () => { shreds(190, 128, 100, 22, 34, 'ink', 1.1); shreds(200, 128, 70, 18, 12, 'acc', 1.6); for (let i = 0; i < 9; i++) strip(r(140, 268), r(112, 142), r(16, 24), r(-30, 30), 4.5, 2); leaf(128, 120, 22, -30); leaf(250, 116, 22, 200); leaf(280, 132, 18, 160); leaf(160, 108, 18, 10); nuts(205, 112, 26, 6, 10); chili(170, 136, 30, 5, 3); });
+      rimLine(s); lime(334, 264, 22, 14); sprig(78, 270, -10, 1.1); pod(110, 290, -20, 40);
+    },
+    buncha() {
+      const s = BOWL(0.22);
+      clip(s.d, () => { for (const [x, y] of [[164, 120], [214, 114], [248, 134], [194, 140]]) patty(x, y); carrot(140, 134, 7); carrot(276, 120, 6.5); carrot(232, 140, 6); chili(126, 116, 6, 4, 2, 3.6); leaf(270, 136, 20, 170); });
+      rimLine(s);
+      plate(88, 266, 62, 17); mound(88, 259, 44, 12, () => noodles(40, 136, 247, 5, 5, 2, 1));
+      sprig(312, 280, -165, 1.15); pod(326, 254, -12, 40);
+    },
+    pouletbrocoli() {
+      PLATE(162);
+      broccoli(286, 146, 22); broccoli(232, 142, 20);
+      pool(254, 178, 62, 18, 0.25);
+      rice(136, 182, 116, 46);
+      piece(240, 172, 15); piece(270, 168, 14); piece(300, 180, 13); piece(256, 188, 14);
+      broccoli(214, 186, 18);
+      dots(262, 178, 40, 10, 10, 'ink', 1.8);
+    },
+    boeufpoivrons() {
+      PLATE(162);
+      rice(134, 182, 114, 46);
+      for (const [x, y, a] of [[226, 160, -20], [258, 152, 10], [290, 166, -5], [248, 182, 18], [214, 184, -8]]) slice(x, y, 22, 7, a);
+      for (const [x, y, a] of [[236, 168, -30], [274, 176, 20], [300, 152, -10], [222, 150, 15], [262, 194, -15]]) strip(x, y, 30, a, 6, 5, true);
+      for (const [x, y, a] of [[250, 170, 40], [286, 186, -30]]) st(`M${x} ${F(Y(y))}a12 12 0 0 1 ${F(12 * Math.cos(a / 57))} ${F(12 * Math.sin(a / 57))}`, { sw: 1.4 });
+      unmap(); sprig(64, 270, -12, 1);
+    },
+    oeufstomate() {
+      const s = BOWL(0);
+      clip(s.d, () => { grains(200, 128, 120, 28, 60); scramble(170, 120, 28); scramble(224, 126, 30); scramble(196, 138, 22); tomato(250, 112, 14, 10); tomato(148, 136, 13, -20); tomato(216, 142, 12, 25); tomato(186, 108, 12, -8); cube(270, 134, 9); cube(130, 116, 8); cube(240, 140, 8); rings(200, 118, 50, 10, 6, 3.4); });
+      rimLine(s); chopsticks(392, 40, 244, 98); sprig(70, 270, -10, 1.1);
+    },
+    mapo() {
+      const s = BOWL(0.5);
+      clip(s.d, () => { mince(200, 126, 100, 22, 22); for (const [x, y] of [[150, 118], [182, 128], [214, 114], [246, 126], [168, 140], [228, 140], [270, 114], [126, 132]]) cube(x, y, 11); rings(200, 120, 70, 14, 7, 3.6); dots(200, 128, 90, 20, 14, 'ink', 2.2); });
+      rimLine(s); steam(196, 64); pod(64, 268, -15, 44); pod(316, 278, 10, 40);
+    },
+    poissonvapeur() {
+      PLATE(168);
+      pool(200, 176, 128, 30, 0.14);
+      pakchoi(352, 178, 56, 186); pakchoi(346, 194, 52, 168);
+      fillet(180, 170, 180, 58, -4);
+      jul(180, 160, 60, 10, 14, 14, -15, 'ink', 1.3); shreds(180, 158, 64, 9, 8, 'ink', 1.6); jul(176, 162, 50, 8, 6, 12, 25, 'acc', 1.6);
+      unmap(); sprig(72, 268, -10, 1.1);
+    },
+    rizsaute() {
+      const s = BOWL(0);
+      clip(s.d, () => { grains(200, 128, 122, 30, 130); for (let i = 0; i < 10; i++) st(ell(r(90, 310), Y(r(108, 150)), 3.4, 3), { sw: 1.2, fill: PAPER }); for (let i = 0; i < 9; i++) { const x = r(95, 305), y = Y(r(108, 150)); fl(`M${F(x)} ${F(y)}h6v5h-6Z`, ACC); st(`M${F(x)} ${F(y)}h6v5h-6Z`, { sw: 1 }); } for (let i = 0; i < 6; i++) scramble(r(110, 290), r(110, 148), 8); shrimp(170, 118, 13, 20); shrimp(230, 128, 13, -30); shrimp(200, 142, 12, 80); rings(200, 120, 70, 14, 6, 3.4); });
+      rimLine(s); chopsticks(392, 40, 244, 98); sprig(70, 270, -10, 1.1);
+    },
+    nouilles() {
+      const s = BOWL(0);
+      clip(s.d, () => { noodles(70, 330, 100, 9, 6, 4, 1.8); shreds(190, 124, 80, 16, 14, 'ink', 1.1); jul(210, 120, 60, 12, 10, 14, 15, 'acc', 2); slice(178, 118, 18, 6, -15); slice(226, 132, 18, 6, 20); slice(254, 114, 17, 6, -5); sprouts(150, 136, 20, 5, 5); });
+      rimLine(s); chopsticks(392, 40, 244, 98); sprig(70, 270, -10, 1.1);
+    },
+    kraprao() {
+      PLATE(162);
+      rice(142, 182, 116, 46);
+      mince(262, 174, 58, 18, 34);
+      for (const [x, y, a] of [[236, 168, 20], [276, 162, -30], [300, 180, 60], [248, 186, -10], [270, 186, 10]]) bean(x, y, 20, a);
+      leaf(226, 160, 20, -40); leaf(286, 170, 22, 200); leaf(260, 160, 18, -80); leaf(304, 164, 18, -20);
+      chili(262, 176, 40, 10, 4, 3.6);
+      egg(142, 150, 30);
+      unmap(); pod(330, 266, 15, 44);
+    },
+    larb() {
+      PLATE(166);
+      lettuce(150, 168, 104, 46, -6); lettuce(256, 176, 104, 46, 8);
+      mince(152, 164, 34, 11, 16); mince(256, 172, 34, 11, 16);
+      leaf(132, 160, 16, -40); leaf(170, 158, 15, 210); leaf(244, 166, 16, -30); leaf(276, 168, 15, 190);
+      rings(150, 166, 26, 8, 4, 3.6); rings(256, 174, 26, 8, 4, 3.6); chili(200, 168, 60, 12, 4, 3.4);
+      lime(334, 196, 20, -20); unmap(); sprig(70, 268, -10, 1.1);
+    },
+    tomyum() {
+      const s = BOWL(0.3);
+      clip(s.d, () => { mushroom(160, 124, 12, -10); mushroom(252, 118, 11, 15); mushroom(210, 140, 10, 5); shrimp(196, 116, 14, 30); shrimp(232, 132, 13, -40); shrimp(150, 140, 12, 70); grass(276, 134, 22, -20); grass(126, 120, 20, 30); leaf(270, 112, 22, 200, 0.3); chili(190, 134, 50, 10, 4, 3.6); leaf(176, 106, 14, 10); leaf(222, 104, 14, -40); });
+      rimLine(s); steam(196, 64); lime(70, 264, 22, -12); pod(320, 272, 12, 44);
+    },
+    curryvert() {
+      const s = BOWL(0.16);
+      clip(s.d, () => { eggplant(150, 122, 13); eggplant(250, 132, 12); eggplant(204, 110, 11); piece(182, 132, 15); piece(226, 122, 14); piece(270, 112, 13); piece(132, 140, 12); leaf(196, 140, 22, -20); leaf(160, 108, 20, 30); leaf(246, 112, 20, 200); leaf(282, 130, 18, 170); for (const [x, y, a] of [[214, 132, -20], [168, 118, 30], [254, 140, 10]]) strip(x, y, 22, a, 3.5, 2, true); });
+      rimLine(s); sprig(70, 268, -10, 1.2); sprig(316, 286, -170, 1);
+    },
+    padthai() {
+      PLATE(162);
+      mound(196, 166, 116, 34, () => { noodles(80, 320, 142, 5, 11, 4, 0, 9); });
+      shrimp(172, 154, 14, 20); shrimp(222, 162, 14, -20); shrimp(256, 150, 13, 60);
+      cube(146, 168, 9); cube(196, 176, 9); cube(244, 178, 8);
+      sprouts(200, 152, 60, 12, 8); nuts(200, 160, 56, 12, 14); jul(206, 166, 60, 12, 8, 10, -10, 'ink', 2.4); dots(200, 162, 70, 14, 12, 'acc', 2.2);
+      lime(328, 188, 20, -25);
+    },
+    kaijeow() {
+      PLATE(162);
+      rice(128, 184, 104, 42);
+      omelette(246, 166, 86, 36);
+      for (const [x, y] of [[220, 160], [262, 156], [286, 172], [240, 178]]) st(`M${x - 6} ${F(Y(y))}a6 4 0 0 1 12 0`, { sw: 1 });
+      mince(250, 166, 50, 14, 10); rings(248, 160, 46, 12, 5, 3.2);
+      zigzag(196, 152, 300, 180, 9);
+      cucumber(104, 212, 11); cucumber(128, 216, 11); tomato(80, 206, 12, -15);
+    },
+    kare() {
+      PLATE(166);
+      rice(140, 180, 120, 48);
+      pool(262, 176, 76, 26, 0.45, true);
+      carrot(240, 172, 9); carrot(282, 182, 8.5); carrot(300, 166, 8);
+      piece(262, 168, 14); piece(232, 186, 12); piece(312, 180, 11);
+      mushroom(272, 190, 9, 10); mushroom(250, 160, 8, -15);
+      unmap(); sprig(66, 270, -10, 1);
+    },
+    yakiudon() {
+      PLATE(162);
+      mound(200, 166, 116, 34, () => { noodles(80, 320, 142, 5, 11, 5, 0, 10); });
+      shreds(200, 160, 80, 14, 12, 'ink', 1.1); jul(196, 164, 70, 12, 10, 14, 15, 'acc', 2);
+      slice(176, 158, 18, 6, -15); slice(226, 166, 18, 6, 20); slice(252, 152, 16, 6, -5);
+      for (let i = 0; i < 10; i++) { const x = r(150, 260), y = Y(r(146, 170)); st(`M${F(x)} ${F(y)}q3 -4 7 -1q2 3 6 0`, { sw: 1.1 }); }
+      rings(200, 156, 60, 10, 6, 3.2);
+      chopsticks(52, 60, 168, 130);
+    },
+    kimbap() {
+      PLATE(168);
+      for (const x of [126, 172, 218, 264]) kimbap(x, 154, 21);
+      for (const x of [150, 196, 242, 288]) kimbap(x, 184, 21);
+      dots(200, 168, 110, 26, 14, 'ink', 1.6);
+      unmap(); dip(340, 260, 26, 0.18);
+      sprig(66, 270, -10, 1);
+    },
+    japchae() {
+      PLATE(162);
+      mound(198, 166, 118, 34, () => { noodles(78, 320, 138, 10, 6, 3, 0.9); });
+      slice(170, 158, 18, 6, -15); slice(222, 168, 18, 6, 20); slice(250, 152, 16, 6, -5); slice(144, 172, 16, 6, 15);
+      jul(200, 162, 70, 12, 12, 14, 10, 'acc', 2);
+      leaf(186, 150, 20, -20); leaf(232, 156, 20, 190); leaf(270, 166, 18, 160); leaf(128, 160, 16, -10);
+      strip(160, 176, 26, -10, 5, 2); strip(236, 180, 26, 15, 5, 2); strip(212, 150, 22, -25, 5, 2);
+      dots(200, 162, 80, 16, 16, 'ink', 1.6);
+      chopsticks(52, 60, 168, 130);
+    },
+    generic() {
+      const s = BOWL(0);
+      clip(s.d, () => { grains(200, 128, 120, 28, 90); leaf(166, 120, 22, -20); leaf(236, 126, 20, 200); rings(200, 120, 60, 10, 6, 3.4); });
+      rimLine(s); chopsticks(392, 40, 244, 98); sprig(70, 270, -10, 1.1);
+    }
+  };
+
+  function illus(id, o = {}) {
+    if (!C[id]) return '';
+    INK = o.ink || '#141414'; ACC = o.acc || '#C8321A'; PAPER = o.paper || '#FFFFFF';
+    UID = (o.uid || 'i') + id; OUT = []; DEFS = []; CLIPN = 0; RND = rng(hash(id));
+    unmap(); C[id]();
+    const lab = o.label ? ` role="img" aria-label="${String(o.label).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))}"` : ' aria-hidden="true"';
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"${lab}>${DEFS.length ? '<defs>' + DEFS.join('') + '</defs>' : ''}${OUT.join('')}</svg>`;
+  }
+  illus.ids = Object.keys(C);
+  if (typeof module !== 'undefined' && module.exports) module.exports = illus; else root.illus = illus;
+})(typeof self !== 'undefined' ? self : this);
+
+</script>
+<script>
+{
+const RAW=[
+["pho","Phở bò express","Viêt-Nam",25,510,38,61,10,"Après la séance",
+[[70,"g","nouilles de riz plates (bánh phở)","R"],[160,"g","bœuf maigre (rumsteck ou rond de gîte)","V"],[1,"","cube de bouillon de bœuf","S"],[1,"","anis étoilé","S"],[0.5,"","bâton de cannelle","S"],[3,"cm","gingembre","H"],[0.5,"","oignon","L"],[1,"cac","sauce de poisson (nuoc-mâm)","S"],[40,"g","pousses de soja","L"],[null,"","coriandre","H"],[null,"","ciboule","H"],[0.5,"","citron vert","H"],[null,"","piment","H"]],
+["Tranche le bœuf le plus finement possible (10 min au congélateur aident), puis réserve-le au frais.",
+"Fais griller à sec l'anis, la cannelle, le gingembre et l'oignon coupé en deux, 2 min, dans une casserole. Ajoute [400 ml] d'eau, le cube et le nuoc-mâm, puis laisse frémir 15 min.",
+"Cuis les nouilles selon le paquet (4 à 5 min), égoutte-les et répartis-les dans les bols.",
+"Pose le bœuf cru sur les nouilles et verse le bouillon bouillant filtré : la viande cuit en 1 min.",
+"Termine avec les pousses de soja, la coriandre, la ciboule, le citron vert et le piment."],
+"Pour le deuxième repas, garde le bouillon à part au frigo et cuis les nouilles au dernier moment. Au rayon surgelés, les rouleaux de bœuf en tranches fines pour fondue chinoise évitent de trancher la viande."],
+["goicuon","Gỏi cuốn crevettes-poulet","Viêt-Nam",30,650,49,82,13,"Repas frais, à emporter",
+[[6,"feuille","papier de riz (22 cm)","R"],[100,"g","crevettes cuites décortiquées","V"],[100,"g","filet de poulet","V"],[40,"g","vermicelles de riz (bún)","R"],[40,"g","salade","L"],[0.5,"","concombre","L"],[null,"","menthe","H"],[null,"","coriandre","H"],[1,"cas","beurre de cacahuète","S"],[1,"cas","sauce hoisin","S"],[0.25,"","citron vert","H"],[null,"","piment","H"]],
+["Poche le poulet 12 min dans l'eau frémissante, laisse-le refroidir puis coupe-le en lanières.",
+"Cuis les vermicelles 4 min dans l'eau bouillante, rince-les à l'eau froide et égoutte-les. Coupe le concombre en bâtonnets et les crevettes en deux dans l'épaisseur.",
+"Trempe une feuille de papier de riz 5 secondes dans l'eau tiède et pose-la sur un torchon humide. Garnis le bas de salade, d'herbes, de vermicelles, de concombre et de poulet, puis de 3 demi-crevettes, côté rose contre le papier.",
+"Replie les côtés et roule serré. Recommence avec les autres feuilles (6 rouleaux par portion).",
+"Sauce : mélange le beurre de cacahuète, la sauce hoisin, [1 c. à s.] d'eau chaude, le jus du citron vert et un peu de piment."],
+"Les rouleaux se gardent 24 h au frigo, serrés dans du film alimentaire : parfait pour le repas du lendemain."],
+["bunbo","Bún bò xào à la citronnelle","Viêt-Nam",25,670,42,77,19,"Après la séance",
+[[70,"g","vermicelles de riz (bún)","R"],[150,"g","bœuf maigre","V"],[1,"tige","citronnelle","H"],[3,"gousse","ail","H"],[1,"","échalote","H"],[4,"cac","sauce de poisson (nuoc-mâm)","S"],[1,"cac","sauce soja","S"],[2,"cac","sucre","S"],[1,"cac","huile","S"],[40,"g","salade","L"],[0.5,"","carotte","L"],[0.5,"","concombre","L"],[null,"","menthe","H"],[null,"","coriandre","H"],[10,"g","cacahuètes grillées","S"],[0.5,"","citron vert","H"],[null,"","piment","H"]],
+["Coupe le bœuf en fines lanières. Hache très finement la partie blanche de la citronnelle, l'échalote et les deux tiers de l'ail.",
+"Mélange le bœuf avec ce hachis, [1 c. à c.] de nuoc-mâm, la sauce soja et [1 c. à c.] de sucre. Laisse mariner 10 min.",
+"Nước chấm : mélange [1 c. à s.] de nuoc-mâm, le jus du citron vert, [1 c. à c.] de sucre, [2 c. à s.] d'eau, le reste d'ail haché et du piment.",
+"Cuis les vermicelles 4 min, rince-les à l'eau froide et égoutte-les. Râpe la carotte, coupe le concombre en bâtonnets.",
+"Fais sauter le bœuf 2 à 3 min à feu vif dans l'huile très chaude, en plusieurs fois si la poêle est petite.",
+"Dans chaque bol : salade, carotte, concombre, herbes, vermicelles et bœuf. Parsème de cacahuètes concassées et arrose de nước chấm."],
+"La citronnelle se trouve fraîche ou surgelée chez Paris Store et Tang Frères. Pour le deuxième repas, garde le bœuf et les crudités séparés."],
+["gakho","Poulet caramélisé au gingembre","Viêt-Nam",30,620,47,74,14,"Batch cooking",
+[[200,"g","cuisses de poulet désossées sans peau","V"],[70,"g","riz jasmin","R"],[1,"cas","sucre","S"],[1,"cas","sauce de poisson (nuoc-mâm)","S"],[1,"cac","sauce soja","S"],[3,"cm","gingembre","H"],[1,"","échalote","H"],[2,"gousse","ail","H"],[1,"","ciboule","H"],[150,"g","pak choï","L"],[null,"","poivre noir","S"]],
+["Coupe le poulet en morceaux, le gingembre en bâtonnets, émince l'échalote et l'ail. Lance la cuisson du riz.",
+"Fais fondre le sucre à sec dans une sauteuse à feu moyen jusqu'à une couleur ambrée (2 à 3 min).",
+"Ajoute l'échalote, l'ail et le gingembre 30 secondes, puis le poulet. Enrobe-le de caramel 2 min.",
+"Verse le nuoc-mâm, la sauce soja et [100 ml] d'eau. Couvre et laisse mijoter 15 min, puis réduis 5 min à découvert jusqu'à une sauce sirupeuse. Poivre généreusement.",
+"Cuis le pak choï 3 min à la vapeur. Sers sur le riz avec la ciboule ciselée."],
+"Pour 4 portions et plus, compte 5 min de mijotage en plus. Le plat se garde 3 jours au frigo et gagne en goût le lendemain."],
+["cahoi","Saumon caramélisé au nuoc-mâm","Viêt-Nam",20,670,40,74,21,"Oméga-3",
+[[150,"g","pavé de saumon","V"],[70,"g","riz jasmin","R"],[1,"cas","sucre","S"],[1,"cas","sauce de poisson (nuoc-mâm)","S"],[1,"","échalote","H"],[2,"gousse","ail","H"],[1,"","ciboule","H"],[200,"g","pak choï","L"],[null,"","poivre noir","S"]],
+["Lance la cuisson du riz. Émince l'échalote et l'ail.",
+"Fais un caramel ambré avec le sucre dans une sauteuse à feu moyen, puis ajoute l'échalote et l'ail 30 secondes.",
+"Verse [100 ml] d'eau et le nuoc-mâm, porte à frémissement. Pose les pavés, couvre 5 min, retourne-les et poursuis 4 min.",
+"Réduis la sauce 2 min à découvert. Cuis le pak choï 3 min à la vapeur.",
+"Sers avec du poivre et la ciboule ciselée."],
+"Le caramel est prêt quand il fume légèrement : au-delà, il devient amer. Le saumon se réchauffe doucement au micro-ondes pour le deuxième repas."],
+["goiga","Salade de poulet et chou","Viêt-Nam",20,420,50,27,12,"Jour de repos (sans riz)",
+[[180,"g","filet de poulet","V"],[150,"g","chou blanc","L"],[1,"","carotte","L"],[0.5,"","oignon rouge","L"],[null,"","menthe","H"],[null,"","coriandre","H"],[15,"g","cacahuètes grillées","S"],[1,"cas","sauce de poisson (nuoc-mâm)","S"],[0.5,"","citron vert","H"],[1,"cac","sucre","S"],[1,"gousse","ail","H"],[null,"","piment","H"]],
+["Poche le poulet 12 min dans l'eau frémissante, laisse-le tiédir puis effiloche-le à la main.",
+"Sauce : mélange le nuoc-mâm, le jus du citron vert, le sucre, l'ail haché et le piment.",
+"Émince finement le chou, râpe la carotte, coupe l'oignon en lamelles. Laisse-les mariner 5 min dans la moitié de la sauce.",
+"Ajoute le poulet, les herbes et le reste de sauce. Parsème de cacahuètes concassées."],
+"Valeurs sans féculent : les jours d'entraînement, ajoute 70 g de riz jasmin sec par portion (+ 250 kcal, 55 g de glucides). Se garde 24 h, la sauce à part."],
+["buncha","Bún chả allégé","Viêt-Nam",30,670,39,83,17,"Batch cooking",
+[[160,"g","porc haché maigre (10 % max)","V"],[70,"g","vermicelles de riz (bún)","R"],[1,"","échalote","H"],[2,"gousse","ail","H"],[7,"cac","sauce de poisson (nuoc-mâm)","S"],[1,"cac","sauce soja","S"],[4,"cac","sucre","S"],[1,"","citron vert","H"],[40,"g","salade","L"],[0.5,"","concombre","L"],[30,"g","pousses de soja","L"],[20,"g","carotte","L"],[null,"","menthe","H"],[null,"","coriandre","H"],[null,"","piment","H"],[null,"","poivre noir","S"]],
+["Mélange le porc avec l'échalote hachée, la moitié de l'ail, [1 c. à c.] de nuoc-mâm, la sauce soja, [1 c. à c.] de sucre et du poivre. Forme des galettes plates d'1 cm (3 par portion).",
+"Cuis-les 3 min par face dans une poêle antiadhésive très chaude, sans huile : le porc rend sa graisse.",
+"Nước chấm : mélange [2 c. à s.] de nuoc-mâm, le jus du citron vert, [1 c. à s.] de sucre, [4 c. à s.] d'eau, le reste d'ail, du piment et la carotte râpée.",
+"Cuis les vermicelles 4 min, rince-les à l'eau froide et égoutte-les.",
+"Garnis les bols de salade, concombre, pousses de soja, herbes, vermicelles et galettes. Trempe chaque bouchée dans le nước chấm."],
+"Les galettes cuites se gardent 3 jours et se réchauffent 1 min à la poêle. Avec de la dinde hachée à 5 %, compte environ 80 kcal et 9 g de lipides en moins par portion."],
+["pouletbrocoli","Poulet-brocoli sauce huître","Chine",20,640,53,82,11,"Batch cooking",
+[[180,"g","filet de poulet","V"],[200,"g","brocoli (ou gai lan)","L"],[70,"g","riz jasmin","R"],[2,"cac","sauce soja","S"],[2,"cac","maïzena","S"],[1,"cac","vin de riz Shaoxing (facultatif)","S"],[2,"gousse","ail","H"],[2,"cm","gingembre","H"],[1,"cac","huile","S"],[1,"cas","sauce d'huître","S"]],
+["Coupe le poulet en dés et mélange-le avec [1 c. à c.] de sauce soja, [1 c. à c.] de maïzena et le vin de riz. Laisse reposer 10 min.",
+"Lance le riz. Blanchis le brocoli en petits bouquets 2 min dans l'eau bouillante et égoutte-le. Hache l'ail et le gingembre.",
+"Saisis le poulet 3 min à feu vif dans l'huile, puis retire-le. Fais revenir l'ail et le gingembre 20 secondes.",
+"Remets le poulet et le brocoli. Verse la sauce d'huître, [1 c. à c.] de sauce soja et [1 c. à c.] de maïzena délayée dans [80 ml] d'eau. Laisse épaissir 1 min."],
+"La maïzena dans la marinade garde le poulet tendre : c'est la technique chinoise du « velours ». Pour 4 portions, saisis le poulet en deux fois."],
+["boeufpoivrons","Bœuf sauté aux poivrons","Chine",15,680,42,77,21,"Rapide",
+[[160,"g","bœuf maigre (rumsteck ou bavette)","V"],[1,"","poivron","L"],[0.5,"","oignon","L"],[70,"g","riz jasmin","R"],[2,"cac","sauce soja","S"],[1,"cac","maïzena","S"],[2,"gousse","ail","H"],[1,"cas","huile","S"],[1,"cas","sauce d'huître","S"],[null,"","poivre noir","S"]],
+["Tranche le bœuf en lanières fines contre le fil. Mélange-le avec [1 c. à c.] de sauce soja et la maïzena, laisse reposer 10 min. Lance le riz.",
+"Coupe le poivron et l'oignon en lanières, hache l'ail.",
+"Fais chauffer l'huile à feu très vif et saisis le bœuf 1 min 30 en une seule couche, en plusieurs fois si besoin. Retire-le.",
+"Fais sauter l'ail, l'oignon et le poivron 3 min : ils doivent rester croquants.",
+"Remets le bœuf, ajoute la sauce d'huître, [1 c. à c.] de sauce soja, [4 c. à s.] d'eau et du poivre. Mélange 30 secondes."],
+"Une poêle trop pleine fait bouillir la viande au lieu de la saisir : pour 4 portions, saisis le bœuf en trois fois."],
+["oeufstomate","Œufs-tomate-tofu","Chine",15,710,44,64,29,"Végétarien, petit budget",
+[[3,"","œufs","F"],[120,"g","tofu ferme","F"],[2,"","tomates","L"],[60,"g","riz jasmin","R"],[1,"cac","huile","S"],[1,"cac","sucre","S"],[1,"cac","sauce soja","S"],[1,"","ciboule","H"],[null,"","poivre noir","S"]],
+["Lance le riz. Bats les œufs avec du poivre. Coupe le tofu en dés de 2 cm et les tomates en quartiers.",
+"Fais chauffer la moitié de l'huile, verse les œufs et brouille-les 30 secondes à feu vif : ils doivent rester baveux. Réserve.",
+"Ajoute le reste d'huile, les tomates et le sucre. Cuis 4 min en écrasant les tomates pour faire une sauce, puis ajoute le tofu et la sauce soja 2 min.",
+"Remets les œufs, mélange 20 secondes et sers sur le riz avec la ciboule ciselée."],
+"Au-delà de 2 portions, cuis les œufs en deux fournées. Pour alléger, remplace 1 œuf par 2 blancs (− 40 kcal, − 5 g de lipides)."],
+["mapo","Mapo tofu allégé","Chine",25,730,56,68,24,"Batch cooking, épicé",
+[[200,"g","tofu ferme","F"],[100,"g","dinde ou porc haché maigre","V"],[70,"g","riz jasmin","R"],[1,"cas","pâte de fèves pimentée (doubanjiang)","S"],[2,"gousse","ail","H"],[2,"cm","gingembre","H"],[2,"","ciboule","H"],[0.5,"","cube de bouillon de poulet","S"],[1,"cac","sauce soja","S"],[1,"cac","maïzena","S"],[1,"cac","huile","S"],[0.5,"cac","poivre du Sichuan (facultatif)","S"]],
+["Lance le riz. Coupe le tofu en cubes de 2 cm et blanchis-le 2 min dans l'eau frémissante : il se tiendra mieux. Égoutte.",
+"Fais revenir la viande 3 min à feu vif dans l'huile en l'émiettant. Ajoute le doubanjiang, l'ail et le gingembre hachés, 1 min.",
+"Verse [150 ml] d'eau avec le cube émietté et la sauce soja. Ajoute le tofu délicatement, laisse mijoter 5 min.",
+"Épaissis avec la maïzena délayée dans [2 c. à s.] d'eau, 1 min. Sers sur le riz avec la ciboule et le poivre du Sichuan."],
+"Le doubanjiang est très salé : goûte avant d'ajouter de la sauce soja. Se garde 3 jours au frigo."],
+["poissonvapeur","Poisson vapeur gingembre-ciboule","Chine",20,600,50,69,13,"Repas léger et maigre",
+[[220,"g","filet de cabillaud ou de colin","V"],[80,"g","riz jasmin","R"],[3,"cm","gingembre","H"],[2,"","ciboule","H"],[1,"cas","sauce soja","S"],[1,"cac","vin de riz Shaoxing (facultatif)","S"],[1,"cas","huile","S"],[200,"g","pak choï","L"]],
+["Lance le riz. Coupe le gingembre en fins bâtonnets et la ciboule en julienne.",
+"Pose le poisson dans une assiette creuse, arrose-le de sauce soja et de vin, recouvre-le de la moitié du gingembre.",
+"Cuis à la vapeur 8 à 10 min (panier vapeur, ou assiette sur une grille dans une cocotte avec 2 cm d'eau). Ajoute le pak choï pour les 3 dernières minutes.",
+"Parsème le poisson de ciboule et du gingembre restant, puis arrose-le d'huile chauffée jusqu'à fumer légèrement."],
+"Le poisson est meilleur juste cuit : prépare le deuxième repas le jour même, c'est 20 min. Un bar ou une dorade entière se cuit de la même façon, en 12 à 15 min."],
+["rizsaute","Riz sauté œuf-crevettes","Chine",15,750,49,69,28,"Reste de riz",
+[[70,"g","riz jasmin","R"],[2,"","œufs","F"],[150,"g","crevettes crues décortiquées","Z"],[80,"g","petits pois-carottes","Z"],[2,"","ciboule","H"],[2,"gousse","ail","H"],[1,"cas","huile","S"],[1,"cas","sauce soja","S"],[1,"cac","huile de sésame grillée","S"],[null,"","poivre blanc","S"]],
+["La veille : cuis le riz, étale-le et mets-le au frigo une fois refroidi.",
+"Sépare les grains du riz froid avec les doigts. Hache l'ail, cisèle la ciboule, bats les œufs.",
+"Fais chauffer l'huile à feu vif dans un wok, saisis les crevettes 2 min et retire-les.",
+"Brouille les œufs 30 secondes, ajoute l'ail et les légumes surgelés 2 min, puis le riz : fais sauter 3 min en l'écrasant contre la poêle.",
+"Remets les crevettes, ajoute la sauce soja et le poivre. Hors du feu, ajoute la ciboule et l'huile de sésame."],
+"Au-delà de 2 portions, cuis en deux fournées : un wok trop plein donne un riz pâteux."],
+["nouilles","Nouilles sautées au poulet","Chine",20,680,50,79,18,"Après la séance",
+[[80,"g","nouilles aux œufs sèches","R"],[150,"g","filet de poulet","V"],[100,"g","chou blanc","L"],[1,"","carotte","L"],[50,"g","pousses de soja","L"],[2,"gousse","ail","H"],[1,"","ciboule","H"],[1,"cas","huile","S"],[1,"cas","sauce soja","S"],[1,"cas","sauce d'huître","S"],[null,"","poivre noir","S"]],
+["Cuis les nouilles selon le paquet, rince-les à l'eau froide et égoutte-les bien.",
+"Coupe le poulet en lanières, émince le chou, taille la carotte en julienne, hache l'ail.",
+"Saisis le poulet 3 min dans l'huile très chaude et retire-le.",
+"Fais sauter l'ail, le chou et la carotte 3 min, puis ajoute les pousses de soja.",
+"Remets le poulet, ajoute les nouilles, la sauce soja, la sauce d'huître et du poivre. Remue 2 min et parsème de ciboule."],
+"Des nouilles bien égouttées dorent au lieu de coller : sèche-les 5 min sur un torchon si besoin."],
+["kraprao","Poulet basilic thaï (pad kra pao)","Thaïlande",15,670,50,70,19,"Rapide",
+[[150,"g","poulet haché","V"],[70,"g","riz jasmin","R"],[1,"","œufs","F"],[100,"g","haricots verts","L"],[3,"gousse","ail","H"],[2,"","piment thaï","H"],[1,"poignée","basilic thaï","H"],[2,"cac","huile","S"],[1,"cas","sauce soja","S"],[1,"cac","sauce d'huître","S"],[1,"cac","sauce de poisson (nuoc-mâm)","S"],[1,"cac","sucre","S"]],
+["Lance le riz. Pile ou hache l'ail et le piment. Coupe les haricots en tronçons.",
+"Fais chauffer la moitié de l'huile dans un wok, fais revenir l'ail et le piment 20 secondes, puis saisis le poulet 3 min en l'émiettant.",
+"Ajoute les haricots, la sauce soja, la sauce d'huître, la sauce de poisson, le sucre et [2 c. à s.] d'eau. Cuis 3 min.",
+"Hors du feu, ajoute le basilic : il flétrit à la chaleur du plat.",
+"Au moment de servir, fais cuire un œuf au plat par assiette dans le reste d'huile, bords croustillants."],
+"À défaut de basilic thaï, le basilic classique marche aussi, en moins anisé."],
+["larb","Larb de poulet","Thaïlande",20,560,50,72,5,"Riche en protéines, léger",
+[[180,"g","poulet haché","V"],[70,"g","riz jasmin","R"],[1,"cas","riz gluant","R"],[2,"","échalote","H"],[2,"","ciboule","H"],[1,"poignée","menthe","H"],[1,"poignée","coriandre","H"],[0.5,"","concombre","L"],[30,"g","salade","L"],[1,"","citron vert","H"],[1,"cas","sauce de poisson (nuoc-mâm)","S"],[0.5,"cac","flocons de piment","S"]],
+["Lance le riz. Fais griller à sec le riz gluant cru 5 min dans une poêle jusqu'à ce qu'il soit doré, puis pile-le en poudre grossière (khao khua).",
+"Fais cuire le poulet 5 min dans une poêle antiadhésive avec [3 c. à s.] d'eau, en l'émiettant, jusqu'à ce qu'il soit bien cuit. Laisse tiédir 2 min.",
+"Ajoute le jus du citron vert, la sauce de poisson, le piment et la poudre de riz grillé.",
+"Ajoute les échalotes et la ciboule émincées, la menthe et la coriandre. Sers avec le concombre et les feuilles de salade pour envelopper."],
+"Avec du porc haché maigre, compte environ 5 g de lipides en plus par portion."],
+["tomyum","Tom yum aux crevettes","Thaïlande",20,590,47,78,9,"Soupe complète",
+[[200,"g","crevettes crues décortiquées","Z"],[80,"g","riz jasmin","R"],[1.5,"cas","pâte tom yum","S"],[150,"g","champignons de Paris","L"],[1,"tige","citronnelle","H"],[3,"feuille","combava","H"],[3,"tranche","galanga","H"],[50,"ml","lait de coco allégé","S"],[1,"cas","sauce de poisson (nuoc-mâm)","S"],[1,"","citron vert","H"],[null,"","coriandre","H"],[null,"","piment","H"]],
+["Lance le riz. Écrase la citronnelle et coupe-la en tronçons, émince les champignons.",
+"Porte [450 ml] d'eau à ébullition avec la citronnelle, le galanga et le combava, 5 min.",
+"Dilue la pâte tom yum dans le bouillon, ajoute les champignons et cuis 3 min.",
+"Ajoute les crevettes et cuis 2 à 3 min, jusqu'à ce qu'elles soient roses.",
+"Hors du feu, ajoute le lait de coco, la sauce de poisson, le jus du citron vert et la coriandre. Sers avec le riz."],
+"Citronnelle, galanga et combava parfument le bouillon mais ne se mangent pas. Pour le deuxième repas, réchauffe le bouillon et cuis les crevettes à ce moment-là."],
+["curryvert","Curry vert de poulet léger","Thaïlande",30,660,49,77,16,"Batch cooking",
+[[170,"g","filet de poulet","V"],[70,"g","riz jasmin","R"],[1.5,"cas","pâte de curry vert","S"],[150,"ml","lait de coco allégé","S"],[60,"g","aubergine thaïe","L"],[50,"g","haricots verts","L"],[40,"g","pousses de bambou en boîte","S"],[1,"cas","sauce de poisson (nuoc-mâm)","S"],[1,"cac","sucre","S"],[null,"","basilic thaï","H"],[null,"","piment","H"]],
+["Lance le riz. Coupe le poulet en lanières et les légumes en morceaux.",
+"Fais chauffer la pâte de curry 1 min dans une casserole avec [3 c. à s.] de lait de coco pour libérer les arômes.",
+"Ajoute le poulet 2 min en remuant, puis le reste du lait de coco et [100 ml] d'eau.",
+"Ajoute les légumes, la sauce de poisson et le sucre. Laisse mijoter 10 à 12 min.",
+"Hors du feu, ajoute le basilic et le piment. Sers sur le riz."],
+"Le piquant varie beaucoup d'une marque à l'autre : commence avec un peu moins de pâte et goûte. Se garde 3 jours au frigo."],
+["padthai","Pad thaï crevettes-tofu","Thaïlande",25,780,48,81,27,"Après la séance",
+[[70,"g","nouilles de riz larges (pad thaï)","R"],[120,"g","crevettes crues décortiquées","Z"],[80,"g","tofu ferme","F"],[1,"","œufs","F"],[80,"g","pousses de soja","L"],[2,"","ciboule","H"],[2,"gousse","ail","H"],[1,"","échalote","H"],[2,"cac","huile","S"],[10,"g","cacahuètes grillées","S"],[1,"","citron vert","H"],[1,"cas","pâte de tamarin","S"],[1,"cas","sauce de poisson (nuoc-mâm)","S"],[1,"cac","sucre de palme ou roux","S"],[null,"","flocons de piment","S"]],
+["Trempe les nouilles 8 à 10 min dans l'eau très chaude, sans bouillir, jusqu'à ce qu'elles soient souples mais encore fermes. Égoutte.",
+"Sauce : mélange la pâte de tamarin, [2 c. à s.] d'eau, la sauce de poisson, le sucre et un peu de piment.",
+"Dans un wok très chaud, fais dorer le tofu en dés 3 min dans l'huile, puis ajoute l'ail, l'échalote et les crevettes 2 min. Pousse sur le côté, casse l'œuf et brouille-le 30 secondes.",
+"Ajoute les nouilles et la sauce, remue 2 min, puis les pousses de soja et la ciboule 30 secondes.",
+"Sers avec les cacahuètes concassées et des quartiers de citron vert."],
+"Pas plus de 2 portions par fournée au wok. Des nouilles trop trempées s'écrasent : elles finissent de cuire dans la sauce."],
+["kaijeow","Omelette thaï au porc haché","Thaïlande",10,740,48,62,32,"Ultra rapide",
+[[3,"","œufs","F"],[100,"g","porc haché maigre (5 %)","V"],[70,"g","riz jasmin","R"],[1,"cac","sauce de poisson (nuoc-mâm)","S"],[1,"cac","sauce soja","S"],[0.5,"","citron vert","H"],[1,"","ciboule","H"],[1,"cas","huile","S"],[0.5,"","concombre","L"],[1,"","tomates","L"],[null,"","sriracha","S"]],
+["Lance le riz. Fais revenir le porc 3 min à sec dans une poêle antiadhésive en l'émiettant, ajoute la sauce soja et laisse tiédir.",
+"Bats les œufs avec la sauce de poisson, le jus du citron vert et la ciboule hachée, puis ajoute le porc.",
+"Fais une omelette par personne : chauffe l'huile à feu vif jusqu'à ce qu'elle frémisse, verse le mélange, laisse gonfler 1 min 30, retourne et cuis 1 min.",
+"Sers sur le riz avec le concombre, la tomate et de la sriracha."],
+"Se cuisine au dernier moment : prépare le mélange œufs-porc à l'avance, l'omelette ne prend que 3 min. Pour alléger, remplace 1 œuf par 2 blancs."],
+["kare","Curry japonais au poulet","Japon",30,700,50,83,17,"Batch cooking",
+[[170,"g","filet de poulet","V"],[70,"g","riz rond (riz à sushi)","R"],[1,"bloc","roux de curry japonais doux","S"],[1,"","oignon","L"],[1,"","carotte","L"],[100,"g","champignons de Paris","L"],[1,"cac","huile","S"]],
+["Lance le riz. Émince l'oignon, coupe la carotte en rondelles, les champignons en quatre et le poulet en morceaux.",
+"Fais revenir l'oignon 5 min dans l'huile à feu moyen, jusqu'à ce qu'il soit translucide.",
+"Ajoute le poulet, la carotte et les champignons, remue 3 min, puis verse [300 ml] d'eau. Laisse mijoter 15 min à feu doux.",
+"Éteins le feu, casse le roux en morceaux et ajoute-le. Remue jusqu'à dissolution, puis laisse épaissir 5 min à feu très doux.",
+"Sers sur le riz."],
+"Un bloc de roux (environ 20 g) par portion, pas plus : il apporte à lui seul 100 kcal et 7 g de lipides. Le curry se garde 3 jours : ajoute un peu d'eau au réchauffage."],
+["yakiudon","Udon sauté au poulet","Japon",15,630,45,87,10,"Rapide",
+[[1,"sachet","udon précuits (200 g)","R"],[150,"g","filet de poulet","V"],[150,"g","chou blanc","L"],[1,"","carotte","L"],[0.5,"","oignon","L"],[1,"cac","huile","S"],[1,"cas","sauce soja","S"],[1,"cas","mirin","S"],[1,"cac","sucre","S"],[1,"","ciboule","H"],[null,"","bonite séchée (facultatif)","S"]],
+["Sépare les udon sous l'eau chaude (ou 1 à 2 min au micro-ondes s'ils sont surgelés) et égoutte-les. Mélange la sauce soja, le mirin et le sucre.",
+"Coupe le poulet en lanières fines, émince le chou et l'oignon, taille la carotte en julienne.",
+"Saisis le poulet 3 min à feu vif dans l'huile.",
+"Ajoute le chou, la carotte et l'oignon, remue 3 min.",
+"Ajoute les udon et la sauce, fais sauter 2 min. Parsème de ciboule et de bonite."],
+"Pour une grosse faim, compte un sachet d'udon de plus par personne (+ 260 kcal). Au-delà de 2 portions, saute en deux fournées."],
+["kimbap","Kimbap bœuf-œuf","Corée",35,690,45,77,23,"À emporter, se mange froid",
+[[70,"g","riz rond (riz à sushi)","R"],[2,"feuille","nori","S"],[100,"g","bœuf haché maigre (5 %)","V"],[2,"","œufs","F"],[1,"","carotte","L"],[0.5,"","concombre","L"],[50,"g","épinards frais","L"],[30,"g","radis jaune mariné (danmuji)","S"],[1,"cac","huile de sésame grillée","S"],[1,"cac","graines de sésame","S"],[1,"cac","sauce soja","S"],[1,"cac","sucre","S"],[null,"","sel","S"]],
+["Cuis le riz. Mélange-le encore chaud avec l'huile de sésame, les graines de sésame et une pincée de sel, puis laisse-le tiédir.",
+"Fais sauter le bœuf 4 min dans une poêle antiadhésive avec la sauce soja et le sucre. Dans la poêle essuyée, cuis les œufs battus en omelette fine et coupe-la en bandes.",
+"Blanchis les épinards 30 secondes, rince-les à l'eau froide et essore-les. Coupe la carotte, le concombre et le radis en bâtonnets.",
+"Pose une feuille de nori sur un tapis à sushi. Étale une fine couche de riz sur les deux tiers de la feuille, garnis le centre et roule serré en humidifiant le bord. Recommence (2 rouleaux par portion).",
+"Coupe en tranches de 2 cm avec un couteau humide."],
+"Avec du thon au naturel à la place du bœuf : − 4 g de lipides, + 4 g de protéines. Mange les kimbap dans la journée ou le lendemain, le riz durcit au frigo."],
+["japchae","Japchae","Corée",30,730,46,79,26,"Batch cooking, tiède ou froid",
+[[60,"g","nouilles de patate douce (dangmyeon)","R"],[150,"g","bœuf maigre","V"],[1,"","œufs","F"],[80,"g","épinards frais","L"],[50,"g","carotte","L"],[50,"g","oignon","L"],[60,"g","champignons (shiitake ou Paris)","L"],[40,"g","poivron","L"],[1,"cac","huile","S"],[1,"cac","huile de sésame grillée","S"],[1,"cac","graines de sésame","S"],[1.5,"cas","sauce soja","S"],[2,"cac","sucre","S"],[1,"gousse","ail","H"]],
+["Cuis les nouilles 6 min dans l'eau bouillante, rince-les à l'eau froide et coupe-les en deux aux ciseaux.",
+"Sauce : mélange la sauce soja, le sucre et l'ail haché. Blanchis les épinards 30 secondes et essore-les.",
+"Coupe le bœuf en fines lanières et fais-le sauter 3 min avec [1 c. à s.] de sauce, puis retire-le.",
+"Dans la même poêle, fais revenir l'oignon, la carotte, le poivron et les champignons émincés 4 min dans l'huile. Cuis l'œuf en omelette fine et coupe-la en lanières.",
+"Mélange tout avec les nouilles et le reste de sauce, 2 min à feu doux. Termine avec l'huile et les graines de sésame."],
+"Se mange tiède ou froid et se garde 3 jours au frigo : idéal pour deux repas."]
+];
+
+
+const AISLES=[["L","Fruits et légumes"],["H","Herbes et aromates"],["V","Viandes et poissons"],["F","Œufs et tofu"],["Z","Surgelés"],["R","Riz et nouilles"],["S","Sauces et épicerie"],["D","Divers"]];
+const AL=Object.fromEntries(AISLES);
+const UNITS=[["g","g"],["ml","ml"],["cas","c. à s."],["cac","c. à c."],["","pièce"],["gousse","gousse"],["tige","tige"],["feuille","feuille"],["poignée","poignée"],["tranche","tranche"],["bloc","bloc"],["sachet","sachet"],["cm","cm"],["pincée","pincée"]];
+const COUNTRIES=["Viêt-Nam","Chine","Thaïlande","Japon","Corée"];
+const BUILTIN={},ORD=[];
+for(const r of RAW){ORD.push(r[0]);BUILTIN[r[0]]={id:r[0],name:r[1],country:r[2],time:r[3],kcal:r[4],p:r[5],g:r[6],l:r[7],use:r[8],ing:r[9].map(([q,u,n,a])=>({q,u,n,a})),steps:r[10],tip:r[11]}}
+const NUMW=["Aucune","Une","Deux","Trois","Quatre","Cinq","Six","Sept","Huit","Neuf","Dix","Onze","Douze","Treize","Quatorze"];
+const IC={
+  l:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>',
+  r:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
+  plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+  ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  ok3:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  srch:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>',
+  copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h9"/></svg>'
+};
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=(v,d)=>{const n=parseFloat(String(v??"").replace(",","."));return isFinite(n)?n:d};
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const fmtN=x=>String(Math.round(x*10)/10).replace(".",",");
+const half=v=>{const w=Math.floor(v),r=Math.round((v-w)*10)/10;return r===0.5?(w?w:"")+"½":fmtN(v)};
+const norm=s=>String(s??"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const keyOf=n=>String(n).replace(/\(.*?\)/g,"").trim().toLowerCase().replace(/œ/g,"oe").replace(/æ/g,"ae").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,80)||"article";
+const dispName=n=>{const s=String(n).replace(/\(.*?\)/g,"").trim()||String(n);return s.charAt(0).toUpperCase()+s.slice(1)};
+const isTaste=q=>q===null||q===undefined||q==="";
+
+/* Illustrations : générées au trait, aux couleurs du thème. */
+let UIDN=0;
+const ILL_IDS=(self.illus&&self.illus.ids)||[];
+function illOf(r){const k=r&&r.img&&ILL_IDS.includes(r.img)?r.img:r&&BUILTIN[r.id]&&ILL_IDS.includes(r.id)?r.id:"generic";return k}
+function art(r,label){if(!self.illus)return "";return self.illus(illOf(r),{ink:"var(--ink)",acc:"var(--acc)",paper:"var(--paper)",uid:"u"+(UIDN++)+"-",label})}
+
+function fmtQ(q,u){
+  if(u==="g"||u==="ml"){
+    if(q>=1000)return fmtN(Math.round(q/100)/10)+(u==="g"?" kg":" L");
+    const r=q>=50?10:q>=10?5:1;return Math.max(r,Math.round(q/r)*r)+" "+u;
+  }
+  if(u==="cas"){q*=3;u="cac"}
+  if(u==="cac"){
+    if(q>=3)return half(Math.max(.5,Math.round(q/3*2)/2))+" c. à s.";
+    return half(Math.max(.5,Math.round(q*2)/2))+" c. à c.";
+  }
+  if(u==="cm")return Math.max(1,Math.round(q))+" cm";
+  const v=q<3?Math.max(.5,Math.round(q*2)/2):Math.round(q);
+  return half(v)+(u?" "+u+(v>1&&!/s$/.test(u)?"s":""):"");
+}
+const UMAP={"g":"g","ml":"ml","c. à s.":"cas","c. à c.":"cac","cm":"cm"};
+function stepH(t,f){
+  const re=/\[([\d.,]+)\s*([^\]]*)\]/g;let out="",last=0;
+  for(const m of String(t).matchAll(re)){const u=m[2].trim();out+=esc(String(t).slice(last,m.index))+'<span class="q">'+esc(fmtQ(num(m[1],0)*f,UMAP[u]??u))+"</span>";last=m.index+m[0].length}
+  return out+esc(String(t).slice(last));
+}
+
+function mondayOf(d){const m=new Date(d.getFullYear(),d.getMonth(),d.getDate());m.setDate(m.getDate()-((m.getDay()+6)%7));return m}
+function isoWeek(d){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);const y=t.getUTCFullYear();const w=Math.ceil(((t-Date.UTC(y,0,1))/864e5+1)/7);return y+"-W"+String(w).padStart(2,"0")}
+function weekLabel(m){const s=new Date(m);s.setDate(s.getDate()+6);const f=x=>x.toLocaleDateString("fr-FR",{day:"numeric",month:"short"});return "Semaine du "+(m.getMonth()===s.getMonth()?m.getDate():f(m))+" au "+f(s)}
+
+const S={coll:{},monday:mondayOf(new Date()),country:"Toutes",q:"",rq:"",draft:{name:"",qty:"",a:"D"},cook:{},showRemoved:false,editQty:null,cancelQty:false,rows:[],sync:"loading",msg:"",route:{v:"semaine"}};
+const coll=p=>S.coll[p]||new Map();
+const wk=()=>isoWeek(S.monday);
+const P=x=>"weeks/"+wk()+"/"+x;
+
+function settings(){const d=coll("settings").get("main")||{};return{n1:String(d.n1||"Lui"),c1:num(d.c1,1.2),n2:String(d.n2||"Elle"),c2:num(d.c2,0.9),meals:num(d.meals,2)}}
+function factor(){const s=settings();return Math.round((s.c1+s.c2)*s.meals*100)/100}
+function recipes(){
+  const out={};for(const id in BUILTIN)out[id]={...BUILTIN[id],builtin:true,edited:false};
+  for(const [id,d] of coll("recipes")){
+    if(d.deleted){delete out[id];continue}
+    if(!d.name)continue;
+    out[id]={...d,id,builtin:!!BUILTIN[id],edited:!!BUILTIN[id],ing:Array.isArray(d.ing)?d.ing:[],steps:Array.isArray(d.steps)?d.steps:[]};
+  }
+  return out;
+}
+function sorted(R){return Object.values(R).sort((a,b)=>{const ia=ORD.indexOf(a.id),ib=ORD.indexOf(b.id);return(ia<0?999:ia)-(ib<0?999:ib)||String(a.name).localeCompare(String(b.name),"fr")})}
+function picks(R){return [...coll(P("picks")).entries()].filter(([id])=>R[id]).sort((a,b)=>(a[1].at||0)-(b[1].at||0)).map(([id])=>id)}
+
+/* Liste de courses calculée à partir des recettes choisies */
+function buildRows(R,pk){
+  const f=factor(),adj=coll(P("items")),man=coll(P("manual")),agg={};
+  for(const id of pk){const r=R[id];for(const g of r.ing){
+    if(!g||!g.n||g.a==="-")continue;
+    const k=keyOf(g.n);const e=agg[k]||(agg[k]={k,name:dispName(g.n),a:AL[g.a]?g.a:"D",units:{},taste:false,from:[]});
+    if(isTaste(g.q))e.taste=true;else{let u=g.u||"",q=num(g.q,0);if(u==="cas"){u="cac";q*=3}e.units[u]=(e.units[u]||0)+q*f}
+    if(!e.from.includes(r.name))e.from.push(r.name);
+  }}
+  const rows=[];
+  for(const e of Object.values(agg)){const d=adj.get(e.k)||{};const auto=Object.entries(e.units).map(([u,v])=>fmtQ(v,u)).join(" + ");rows.push({kind:"g",k:e.k,name:e.name,a:e.a,auto,qty:d.qty||auto,taste:e.taste,from:e.from,checked:!!d.checked,removed:!!d.removed})}
+  for(const [id,d] of man)rows.push({kind:"m",id,name:String(d.name||""),a:AL[d.a]?d.a:"D",qty:String(d.qty||""),checked:!!d.checked,removed:false});
+  return rows;
+}
+
+/* Synchronisation */
+let DB=null,timer=null,wl=null,ASK=null,raf=0,pending=false;
+const subs={},chain={};
+const LSK="cuisine-semaine:v1",HOSTED=!(window.claude&&typeof window.claude.use==="function");
+let saveT=0;
+function lsLoad(){try{const o=JSON.parse(localStorage.getItem(LSK)||"{}");for(const c in o)if(!S.coll[c])S.coll[c]=new Map(Object.entries(o[c]))}catch(e){}}
+function lsSave(){clearTimeout(saveT);saveT=setTimeout(()=>{try{const o={};for(const c in S.coll){const m=S.coll[c];if(m.size)o[c]=Object.fromEntries(m)}localStorage.setItem(LSK,JSON.stringify(o))}catch(e){toast("Impossible d'enregistrer sur cet appareil.")}},250)}
+function listen(path){
+  if(!DB||subs[path])return;
+  try{
+    subs[path]=DB.collection(path).onSnapshot(s=>{
+      const m=new Map();for(const d of s.docs)if(d.exists)m.set(d.id,d.data());
+      S.coll[path]=m;
+      if(!s.metadata.fromCache&&(S.sync==="loading"||S.sync==="stale")){S.sync="ok";clearTimeout(timer)}
+      schedule();
+    },e=>{delete subs[path];clearTimeout(timer);S.sync="err";S.msg="La synchronisation s'est arrêtée. Recharge la page pour la relancer.";schedule()});
+  }catch(e){S.sync="err";schedule()}
+}
+function unlisten(p){if(subs[p]){subs[p]();delete subs[p]}}
+function watchWeek(){for(const p of Object.keys(subs))if(p.startsWith("weeks/")&&!p.startsWith("weeks/"+wk()+"/"))unlisten(p);["picks","items","manual"].forEach(x=>listen(P(x)))}
+function local(path,data){const i=path.lastIndexOf("/"),c=path.slice(0,i),id=path.slice(i+1);const m=new Map(coll(c));if(data===null)m.delete(id);else m.set(id,data);S.coll[c]=m;schedule()}
+function write(path,data){
+  local(path,data);
+  if(!DB){lsSave();return}
+  chain[path]=(chain[path]||Promise.resolve()).then(()=>data===null?DB.doc(path).delete():DB.doc(path).set(data)).catch(fail);
+}
+function fail(e){
+  const c=e&&e.code;
+  if(c==="invalid_argument"){S.sync="ro";S.msg="Lecture seule : ton accès ne permet pas de modifier (il faut Contributeur ou Éditeur)."}
+  else if(c==="quota_exceeded")S.msg="La base est pleine : supprime des recettes ou d'anciens articles.";
+  else S.msg="Un enregistrement a échoué. Vérifie la connexion et recommence.";
+  toast(S.msg);schedule();
+}
+async function connect(){
+  if(HOSTED){S.sync="device";lsLoad();schedule();return}
+  timer=setTimeout(()=>{if(S.sync==="loading"){S.sync="stale";status()}},10000);
+  let db=null;try{db=await window.claude.use("db")}catch(e){}
+  if(!db){clearTimeout(timer);S.sync="local";lsLoad();schedule();return}
+  DB=db;listen("recipes");listen("settings");watchWeek();
+}
+
+function status(){
+  const t={loading:"Synchronisation…",ok:"Synchronisé",stale:"Données injoignables pour l'instant",local:"Non connecté : enregistré sur cet appareil",device:"Enregistré sur cet appareil",ro:"Lecture seule",err:"Synchronisation interrompue"};
+  const el=$("#st");el.textContent=t[S.sync]||"";el.dataset.s=S.sync;
+}
+function schedule(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;refresh()})}
+function refresh(){
+  status();
+  const a=document.activeElement;
+  if(a&&a.closest&&a.closest("[data-live]")&&a.matches("input,textarea,select")){pending=true;return}
+  const v=VIEWS[S.route.v];v&&v.fill&&v.fill(S.route);
+}
+function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>{t.hidden=true},4500)}
+function ask(text,yes,fn){const o=$("#ov");o.innerHTML='<div class="dlg" role="dialog" aria-modal="true"><p>'+esc(text)+'</p><div class="acts end"><button class="btn" data-act="no">Annuler</button><button class="btn ink" data-act="yes">'+esc(yes)+"</button></div></div>";o.hidden=false;ASK=fn;o.querySelector("[data-act=yes]").focus()}
+function showText(t){const o=$("#ov");o.innerHTML='<div class="dlg" role="dialog" aria-modal="true"><h2>Liste de courses</h2><p class="hint" style="margin-top:6px">Sélectionne le texte et copie-le dans Notes ou Rappels.</p><textarea id="cptxt" readonly>'+esc(t)+'</textarea><div class="acts end"><button class="btn ink" data-act="no">Fermer</button></div></div>';o.hidden=false;const ta=$("#cptxt");ta.focus();ta.select();ASK=null}
+
+const weekNav=()=>'<div class="wk"><button class="rnd" data-act="wk" data-d="-1" aria-label="Semaine précédente">'+IC.l+'</button><span id="wkl"></span><button class="rnd" data-act="wk" data-d="1" aria-label="Semaine suivante">'+IC.r+"</button></div>";
+function fillWk(){const e=$("#wkl");if(!e)return;if(wk()===isoWeek(new Date())){const s=new Date(S.monday);s.setDate(s.getDate()+6);e.textContent="Cette semaine · "+S.monday.getDate()+"–"+s.toLocaleDateString("fr-FR",{day:"numeric",month:"short"})}else e.textContent=weekLabel(S.monday)}
+const metaOf=r=>[r.time&&r.time+" min",r.p&&r.p+" g prot."].filter(Boolean).join(" · ");
+
+function card(r,on){
+  return '<article class="card'+(on?" on":"")+'"><button class="cb" data-act="open" data-id="'+esc(r.id)+'"><span class="ill">'+art(r)+'</span><span class="cc">'+esc(r.country||"")+'</span><span class="cn">'+esc(r.name)+'</span><span class="cm">'+esc(metaOf(r))+'</span></button><button class="pk" data-act="pick" data-id="'+esc(r.id)+'" aria-pressed="'+on+'" aria-label="'+(on?"Retirer de la semaine : ":"Ajouter à la semaine : ")+esc(r.name)+'">'+(on?IC.ok:IC.plus)+"</button></article>";
+}
+const match=(r,q)=>!q||norm(r.name+" "+r.ing.map(i=>i&&i.n).join(" ")).includes(norm(q));
+
+const VIEWS={
+semaine:{
+  shell:()=>'<div class="wkgrid"><aside class="wkside">'+weekNav()+'<div id="sum" data-live></div></aside><section><div class="sechead"><h2>Ajouter des recettes</h2><label class="srch">'+IC.srch+'<input id="q" type="search" placeholder="Recette ou ingrédient" value="'+esc(S.q)+'" aria-label="Chercher une recette ou un ingrédient"></label></div><div id="chips" class="chips" data-live></div><div id="grid" class="grid" data-live></div></section></div>',
+  fill(){
+    fillWk();
+    const R=recipes(),pk=picks(R),s=settings(),f=factor(),all=sorted(R);
+    const n=pk.length,meals=n*s.meals,avg=k=>n?Math.round(pk.reduce((t,id)=>t+num(R[id][k],0),0)/n):0;
+    const nRows=buildRows(R,pk).filter(x=>!x.removed).length;
+    const title=n?(NUMW[n]||n)+" recette"+(n>1?"s":"")+', <em>'+((NUMW[meals]||String(meals)).toLowerCase())+" repas</em> à deux.":"Aucune recette <em>pour l'instant</em>.";
+    $("#sum").innerHTML='<h1>'+title+'</h1><div class="stats"><div><b>'+fmtN(f)+'</b><span>portions par recette</span></div><div><b>'+(n?avg("p")+" g":"–")+'</b><span>protéines par portion</span></div><div><b>'+(n?avg("kcal"):"–")+'</b><span>kcal par portion</span></div></div>'
+      +(n?'<div><p class="lab">Cette semaine</p><ul class="sl">'+pk.map(id=>{const r=R[id];return '<li><button class="sib" data-act="open" data-id="'+esc(id)+'"><span class="th">'+art(r)+'</span><span><b>'+esc(r.name)+"</b><small>"+esc([r.time&&r.time+" min",r.kcal&&r.kcal+" kcal"].filter(Boolean).join(" · "))+'</small></span></button><button class="x" data-act="pick" data-id="'+esc(id)+'" aria-label="Retirer '+esc(r.name)+'">×</button></li>'}).join("")+'</ul></div><a class="btn ink gocourses" href="#courses">Voir la liste de courses · '+nRows+" articles</a>"
+      :'<p class="empty">Choisis des recettes dans la liste avec le bouton +. Compte environ '+Math.ceil(14/s.meals)+" recettes pour couvrir les midis et les soirs."+' <button class="lnk" data-act="prev">Reprendre celles de la semaine précédente</button>'+"</p>");
+    const cs=["Toutes",...COUNTRIES.filter(c=>all.some(r=>r.country===c)),...[...new Set(all.map(r=>r.country))].filter(c=>c&&!COUNTRIES.includes(c))];
+    $("#chips").innerHTML=cs.map(c=>'<button class="chip'+(S.country===c?" on":"")+'" data-act="country" data-c="'+esc(c)+'" aria-pressed="'+(S.country===c)+'">'+esc(c)+"</button>").join("");
+    VIEWS.semaine.grid();
+  },
+  grid(){
+    const R=recipes(),pk=picks(R),list=sorted(R).filter(r=>(S.country==="Toutes"||r.country===S.country)&&match(r,S.q));
+    $("#grid").innerHTML=list.length?list.map(r=>card(r,pk.includes(r.id))).join(""):'<p class="empty">Aucune recette ne correspond.</p>';
+  }
+},
+courses:{
+  shell:()=>'<div class="chead"><div>'+weekNav()+'<h1>Liste de courses</h1></div><div class="acts" style="align-items:flex-end"><div id="prog" class="prog" data-live></div><button class="btn out" data-act="copy">'+IC.copy+'Copier la liste</button></div></div><form id="addf" class="addf"><input id="mn" placeholder="Ajouter un article, par exemple du skyr" value="'+esc(S.draft.name)+'" aria-label="Article à ajouter"><input id="mq" placeholder="Quantité" value="'+esc(S.draft.qty)+'" aria-label="Quantité"><select id="ma" aria-label="Rayon">'+AISLES.map(([k,l])=>'<option value="'+k+'"'+(S.draft.a===k?" selected":"")+">"+l+"</option>").join("")+'</select><button class="btn ink">Ajouter</button></form><div id="list" data-live></div>',
+  fill(){
+    fillWk();
+    const R=recipes(),pk=picks(R),f=factor(),rows=buildRows(R,pk);
+    S.rows=rows;
+    const vis=rows.filter(x=>!x.removed),rem=rows.filter(x=>x.removed),done=vis.filter(x=>x.checked).length;
+    $("#prog").innerHTML=vis.length?"<p><b>"+done+"</b> sur "+vis.length+' articles dans le panier</p><div class="pbar"><span style="width:'+(done/vis.length*100)+'%"></span></div>':'<p>'+pk.length+" recette"+(pk.length>1?"s":"")+" · "+fmtN(f)+" portions chacune</p>";
+    if(!vis.length&&!rem.length){$("#list").innerHTML='<p class="empty">La liste est vide. Choisis des recettes dans l\'onglet <a href="#semaine">Semaine</a> : elle se remplit toute seule. Tu peux aussi ajouter des articles ci-dessus.</p>';return}
+    let h='<div class="aisles">';
+    for(const [a,l] of AISLES){const xs=vis.filter(x=>x.a===a).sort((x,y)=>(x.checked-y.checked)||x.name.localeCompare(y.name,"fr"));if(!xs.length)continue;const left=xs.filter(x=>!x.checked).length;h+='<section class="aisle"><h2>'+l+"<span>"+(left?left+" à prendre":"complet")+"</span></h2><ul>"+xs.map(rowH).join("")+"</ul></section>"}
+    h+="</div>";
+    if(rem.length){h+='<button class="lnk" data-act="showrem">'+(S.showRemoved?"Masquer":"Afficher")+" les articles retirés ("+rem.length+")</button>";if(S.showRemoved)h+='<ul class="rem">'+rem.map(x=>"<li><span>"+esc(x.name)+'</span><button class="btn" data-act="restore" data-k="'+esc(x.k)+'">Remettre</button></li>').join("")+"</ul>"}
+    $("#list").innerHTML=h;
+    const qi=$("#qin");if(qi){qi.focus();qi.select()}
+  }
+},
+recettes:{
+  shell:()=>'<div class="sechead"><h1 style="font-size:42px">Recettes</h1><div class="acts"><label class="srch">'+IC.srch+'<input id="rq" type="search" placeholder="Recette ou ingrédient" value="'+esc(S.rq)+'" aria-label="Chercher une recette"></label><a class="btn ink" href="#e-nouveau">'+IC.plus+'Nouvelle recette</a></div></div><div id="rl" data-live></div>',
+  fill(){
+    const R=recipes(),pk=picks(R),all=sorted(R).filter(r=>match(r,S.rq));
+    let h="";
+    if(pk.length&&!S.rq)h+='<section style="margin-bottom:34px"><h2 class="lab" style="font:600 13px Inter,sans-serif;margin-bottom:12px">À cuisiner cette semaine</h2><div class="grid">'+pk.map(id=>card(R[id],true)).join("")+"</div></section>";
+    const cs=[...COUNTRIES,...[...new Set(all.map(r=>r.country))].filter(c=>!COUNTRIES.includes(c))];
+    for(const c of cs){const xs=all.filter(r=>r.country===c);if(!xs.length)continue;h+='<section style="margin-bottom:34px"><h2 style="font-size:30px;padding-bottom:8px;border-bottom:1px solid var(--ink);margin-bottom:16px">'+esc(c||"Autre")+'</h2><div class="grid">'+xs.map(r=>card(r,pk.includes(r.id))).join("")+"</div></section>"}
+    $("#rl").innerHTML=h||'<p class="empty">Aucune recette ne correspond.</p>';
+  }
+},
+recipe:{
+  shell:()=>'<div id="rv" data-live></div>',
+  fill(rt){
+    const R=recipes(),r=R[rt.id],box=$("#rv");
+    if(!r){box.innerHTML='<p class="empty">Recette introuvable. <a href="#recettes">Retour aux recettes</a></p>';return}
+    const s=settings(),c=S.cook[r.id]||(S.cook[r.id]={f:null,i:[],s:[]}),f=c.f??factor(),on=picks(R).includes(r.id),kc=num(r.kcal,0),pr=num(r.p,0);
+    const cur=r.steps.findIndex((t,i)=>!c.s.includes(i));
+    box.innerHTML='<div class="rv"><aside class="rside"><span class="ill">'+art(r,"Illustration : "+r.name)+"</span>"
+    +(kc?'<div class="macros"><div><b>'+esc(r.kcal)+'</b><span>kcal</span></div><div><b class="a">'+esc(r.p)+' g</b><span>protéines</span></div><div><b>'+esc(r.g)+' g</b><span>glucides</span></div><div><b>'+esc(r.l)+' g</b><span>lipides</span></div></div><p class="per">'+esc(s.n1)+" "+Math.round(kc*s.c1)+" kcal · "+Math.round(pr*s.c1)+" g prot. — "+esc(s.n2)+" "+Math.round(kc*s.c2)+" kcal · "+Math.round(pr*s.c2)+" g prot.</p>":"")
+    +'<div class="ihead"><h2>Ingrédients</h2><span>pour '+fmtN(f)+' portions</span></div><ul class="ings">'+r.ing.map((g,i)=>g&&g.n?'<li><button class="ing'+(c.i.includes(i)?" done":"")+'" data-act="ing" data-i="'+i+'" aria-pressed="'+c.i.includes(i)+'"><b>'+esc(isTaste(g.q)?"selon goût":fmtQ(num(g.q,0)*f,g.u||""))+"</b><span>"+esc(g.n)+"</span></button></li>":"").join("")+"</ul></aside>"
+    +'<section class="rmain"><div class="rmeta"><a class="back" href="#recettes">‹ Recettes</a><span>'+esc([r.country,r.time&&r.time+" min",r.use].filter(Boolean).join(" · "))+'</span><a class="btn" style="margin-left:auto;min-height:36px" href="#e-'+esc(r.id)+'">Modifier</a></div><h1>'+esc(r.name)+"</h1>"
+    +'<div class="ract"><div class="por"><button class="rnd k" data-act="f" data-d="-0.5" aria-label="Moins de portions">−</button><div><b>'+fmtN(f)+"</b> portions<small>"+(f===factor()?s.meals+" repas pour "+esc(s.n1)+" et "+esc(s.n2):'habituel : '+fmtN(factor())+' · <button class="lnk" style="padding:0;font-size:12px" data-act="freset">rétablir</button>')+'</small></div><button class="rnd k" data-act="f" data-d="0.5" aria-label="Plus de portions">+</button></div>'
+    +'<button class="btn '+(on?"ink":"out")+'" data-act="pick" data-id="'+esc(r.id)+'" aria-pressed="'+on+'">'+(on?IC.ok+"Dans la semaine":IC.plus+"Ajouter à la semaine")+'</button><button class="btn" data-act="wake" aria-pressed="'+!!wl+'">'+(wl?"Écran maintenu allumé":"Garder l'écran allumé")+'</button></div>'
+    +'<div class="phead"><h2>Préparation</h2><span>'+c.s.length+" sur "+r.steps.length+' étapes faites</span></div><ol class="steps">'+r.steps.map((t,i)=>{const d=c.s.includes(i);return '<li><button class="step'+(d?" done":i===cur?" now":"")+'" data-act="step" data-i="'+i+'" aria-pressed="'+d+'"><span class="n">'+(i+1)+"</span><span>"+stepH(t,f)+"</span></button></li>"}).join("")+'</ol><p class="note">Les quantités en rouge suivent le nombre de portions. Touche une étape ou un ingrédient pour le cocher.</p>'
+    +(r.tip?'<div class="tip"><em>Astuce · </em>'+esc(r.tip)+"</div>":"")+"</section></div>";
+  }
+},
+edit:{
+  shell(rt){
+    const isNew=rt.id==="nouveau",R=recipes(),r=isNew?{name:"",country:"Viêt-Nam",time:20,use:"",kcal:"",p:"",g:"",l:"",img:"generic",ing:[{q:"",u:"g",n:"",a:"V"},{q:"",u:"",n:"",a:"L"}],steps:[],tip:""}:R[rt.id];
+    if(!r)return '<p class="empty">Recette introuvable. <a href="#recettes">Retour aux recettes</a></p>';
+    const back=isNew?"#recettes":"#r-"+esc(rt.id),cs=[...COUNTRIES,"Autre"];if(r.country&&!cs.includes(r.country))cs.push(r.country);
+    const fld=(id,l,v,a)=>"<label>"+l+'<input id="'+id+'" value="'+esc(v??"")+'" '+(a||"")+"></label>";
+    const cur=illOf(r),opts=[["generic","Dessin générique"],...ORD.filter(id=>ILL_IDS.includes(id)).map(id=>[id,BUILTIN[id].name])];
+    return '<a class="back" href="'+back+'">‹ Retour</a><h1 style="font-size:42px;margin:8px 0 22px">'+(isNew?"Nouvelle recette":"Modifier la recette")+'</h1><form id="ef" class="frm" data-id="'+esc(isNew?"":rt.id)+'">'
+    +'<div class="g2">'+fld("f-name","Nom",r.name,'required maxlength="80"')+'<label>Cuisine<select id="f-country">'+cs.map(c=>"<option"+(r.country===c?" selected":"")+">"+esc(c)+"</option>").join("")+"</select></label></div>"
+    +'<div class="g5">'+fld("f-time","Temps (min)",r.time,'inputmode="numeric"')+fld("f-kcal","Kcal par portion",r.kcal,'inputmode="numeric"')+fld("f-p","Protéines (g)",r.p,'inputmode="numeric"')+fld("f-g","Glucides (g)",r.g,'inputmode="numeric"')+fld("f-l","Lipides (g)",r.l,'inputmode="numeric"')+"</div>"
+    +fld("f-use","Idéal pour",r.use,'placeholder="Après la séance, batch cooking…" maxlength="80"')
+    +'<div class="illpick"><label>Illustration<select id="f-img">'+opts.map(([k,l])=>'<option value="'+k+'"'+(k===cur?" selected":"")+">"+esc(l)+"</option>").join("")+'</select></label><span class="ill" id="f-prev">'+art({img:cur})+"</span></div>"
+    +'<h2>Ingrédients pour 1 portion</h2><p class="hint">Laisse la quantité vide pour « selon goût ». Le rayon range l\'article dans la liste de courses.</p><div id="irows">'+r.ing.map(irow).join("")+'</div><button type="button" class="btn" data-act="addrow">'+IC.plus+"Ajouter un ingrédient</button>"
+    +'<h2>Étapes</h2><p class="hint">Une étape par ligne. Une quantité entre crochets suit le nombre de portions, par exemple [100 ml] ou [1 c. à s.].</p><textarea id="f-steps" rows="10" aria-label="Étapes">'+esc(r.steps.join("\n"))+"</textarea>"
+    +'<h2>Astuce</h2><textarea id="f-tip" rows="3" aria-label="Astuce">'+esc(r.tip||"")+"</textarea>"
+    +'<div class="acts end">'+(!isNew&&r.edited?'<button type="button" class="btn" data-act="reset" data-id="'+esc(rt.id)+'">Rétablir la recette d\'origine</button>':"")+(!isNew?'<button type="button" class="btn dng" data-act="delr" data-id="'+esc(rt.id)+'">Supprimer</button>':"")+'<a class="btn" href="'+back+'">Annuler</a><button class="btn ink">Enregistrer</button></div></form>';
+  }
+},
+reglages:{
+  shell:()=>'<h1 style="font-size:42px;margin-bottom:24px">Réglages</h1><section class="pad frm"><h2>Portions</h2><p>Une portion correspond aux quantités de base d\'une recette (environ 650 kcal et 45 g de protéines). Règle la part de chacun par repas.</p>'
+    +'<div class="g3"><label>Prénom<input id="s-n1" maxlength="30"></label><label>Portion par repas<input id="s-c1" inputmode="decimal"></label></div>'
+    +'<div class="g3"><label>Prénom<input id="s-n2" maxlength="30"></label><label>Portion par repas<input id="s-c2" inputmode="decimal"></label></div>'
+    +'<div class="g3"><label>Repas par recette<input id="s-meals" inputmode="numeric"></label></div><p id="s-sum" data-live style="font-size:17px"></p><p class="hint">Repère : 1,2 pour un homme sportif en prise de masse, 0,9 pour une femme sportive. Ajuste après une semaine selon la faim et l\'évolution du poids.</p></section>'
+    +'<section class="pad"><h2>Partage et synchronisation</h2><p id="s-sync" data-live></p><ol class="howto" id="s-share"><li>Ouvre le menu Partager de cette page sur claude.ai.</li><li>Invite la deuxième personne par e-mail avec un accès qui permet de modifier (Éditeur, ou Contributeur si le menu le propose).</li><li>Elle ouvre le lien connectée à son compte Claude : la sélection et la liste de courses deviennent communes.</li></ol><p>Sur l\'iPad : ouvre la page dans Safari, touche Partager puis « Sur l\'écran d\'accueil ».</p></section>'
+    +'<section class="pad" id="s-del" data-live></section>',
+  fill(){
+    const s=settings();
+    for(const [id,v] of [["s-n1",s.n1],["s-c1",fmtN(s.c1)],["s-n2",s.n2],["s-c2",fmtN(s.c2)],["s-meals",String(s.meals)]]){const el=$("#"+id);if(el&&document.activeElement!==el)el.value=v}
+    $("#s-sum").innerHTML="Chaque recette = ("+fmtN(s.c1)+" + "+fmtN(s.c2)+") × "+s.meals+" repas = <b>"+fmtN(factor())+" portions</b>. Pour une recette de 650 kcal par portion : "+esc(s.n1)+" ≈ "+Math.round(650*s.c1)+" kcal par repas, "+esc(s.n2)+" ≈ "+Math.round(650*s.c2)+" kcal.";
+    const t={ok:"Tout est enregistré et partagé avec les personnes qui ont accès à cette page.",loading:"Connexion en cours…",stale:"Les données ne sont pas joignables pour l'instant : ce qui s'affiche peut être ancien.",local:"Tu n'es pas connecté à Claude : les données restent sur cet appareil et ne sont pas partagées.",device:"Les données sont enregistrées sur cet appareil. Pour envoyer la liste de courses à quelqu'un, utilise « Copier la liste » dans l'onglet Courses.",ro:"Tu peux consulter, mais ton accès ne permet pas de modifier.",err:S.msg||"La synchronisation s'est arrêtée."};
+    $("#s-sync").textContent=t[S.sync]||"";$("#s-share").hidden=S.sync==="device";
+    const del=ORD.filter(id=>{const d=coll("recipes").get(id);return d&&d.deleted});
+    $("#s-del").innerHTML='<h2>Recettes supprimées</h2>'+(del.length?'<ul class="rem">'+del.map(id=>"<li><span>"+esc(BUILTIN[id].name)+'</span><button class="btn" data-act="undel" data-id="'+id+'">Restaurer</button></li>').join("")+"</ul>":'<p class="hint" style="margin:0">Aucune recette supprimée.</p>');
+  }
+}
+};
+
+function irow(g){
+  const u=g.u||"",us=UNITS.some(x=>x[0]===u)?UNITS:[[u,u],...UNITS];
+  return '<div class="irow"><input class="iq" inputmode="decimal" placeholder="Qté" value="'+esc(isTaste(g.q)?"":String(g.q).replace(".",","))+'" aria-label="Quantité"><select class="iu" aria-label="Unité">'+us.map(([k,l])=>'<option value="'+esc(k)+'"'+(u===k?" selected":"")+">"+esc(l)+"</option>").join("")+'</select><input class="in" placeholder="Ingrédient" value="'+esc(g.n||"")+'" aria-label="Ingrédient" maxlength="80"><select class="ia" aria-label="Rayon">'+[...AISLES,["-","Pas à acheter"]].map(([k,l])=>'<option value="'+k+'"'+(g.a===k?" selected":"")+">"+l+"</option>").join("")+'</select><button type="button" class="x" data-act="rmrow" aria-label="Supprimer l\'ingrédient">×</button></div>';
+}
+
+function parse(){const h=decodeURIComponent(location.hash.slice(1));if(h.startsWith("r-"))return{v:"recipe",id:h.slice(2)};if(h.startsWith("e-"))return{v:"edit",id:h.slice(2)};return{v:["semaine","courses","recettes","reglages"].includes(h)?h:"semaine"}}
+function go(){
+  S.route=parse();S.editQty=null;pending=false;
+  const tab=S.route.v==="recipe"||S.route.v==="edit"?"recettes":S.route.v;
+  document.querySelectorAll(".tabs a").forEach(a=>{a.classList.toggle("on",a.dataset.v===tab);if(a.dataset.v===tab)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  const v=VIEWS[S.route.v];$("#view").innerHTML=v.shell(S.route);v.fill&&v.fill(S.route);status();window.scrollTo(0,0);
+}
+
+function copyText(){const L=[weekLabel(S.monday),""];for(const [a,l] of AISLES){const xs=S.rows.filter(x=>!x.removed&&!x.checked&&x.a===a);if(!xs.length)continue;L.push(l);xs.forEach(x=>L.push("- "+x.name+(x.qty?" : "+x.qty:"")));L.push("")}return L.join("\n").trim()}
+async function copyPrev(){
+  const pm=new Date(S.monday);pm.setDate(pm.getDate()-7);
+  try{const path="weeks/"+isoWeek(pm)+"/picks",ds=DB?(await DB.collection(path).get()).docs.filter(d=>d.exists):[...coll(path).keys()].map(id=>({id}));if(!ds.length){toast("Aucune recette la semaine précédente.");return}ds.forEach((d,i)=>write(P("picks")+"/"+d.id,{at:Date.now()+i}))}catch(e){fail(e)}
+}
+function rowH(x){
+  const id=x.kind==="g"?'data-k="'+esc(x.k)+'"':'data-m="'+esc(x.id)+'"',ed=S.editQty===x.kind+":"+(x.k||x.id);
+  return '<li class="row'+(x.checked?" done":"")+'"><button class="ck" data-act="check" '+id+' aria-pressed="'+x.checked+'" aria-label="Dans le panier : '+esc(x.name)+'"><span>'+(x.checked?IC.ok3:"")+'</span></button><div class="nm"><span>'+esc(x.name)+"</span>"+(x.kind==="m"?"<small> · ajouté</small>":"")+(ed&&x.from?'<span class="src">Pour : '+esc(x.from.join(", "))+"</span>":"")+"</div>"
+  +(ed?'<input class="qin" id="qin" value="'+esc(x.qty)+'" aria-label="Quantité pour '+esc(x.name)+'" '+id+">":'<button class="qty" data-act="eq" '+id+' aria-label="Modifier la quantité de '+esc(x.name)+'">'+esc(x.qty||(x.taste?"à prévoir":"quantité"))+"</button>")
+  +'<button class="x" data-act="rm" '+id+' aria-label="Retirer '+esc(x.name)+'">×</button></li>';
+}
+function commitQty(t){
+  const v=t.value.trim();
+  if(!S.cancelQty){
+    if(t.dataset.k){const k=t.dataset.k,cur={...(coll(P("items")).get(k)||{})},row=S.rows.find(r=>r.k===k),nq=v&&row&&v!==row.auto?v:null;if((cur.qty||null)!==nq){cur.qty=nq;write(P("items")+"/"+k,cur)}}
+    else if(t.dataset.m){const id=t.dataset.m,cur={...(coll(P("manual")).get(id)||{})};if(cur.name&&(cur.qty||"")!==v){cur.qty=v;write(P("manual")+"/"+id,cur)}}
+  }
+  S.cancelQty=false;S.editQty=null;setTimeout(()=>{if(S.route.v==="courses")VIEWS.courses.fill()},0);
+}
+function itemPath(b){return b.dataset.k?P("items")+"/"+b.dataset.k:P("manual")+"/"+b.dataset.m}
+function itemCur(b){return {...((b.dataset.k?coll(P("items")).get(b.dataset.k):coll(P("manual")).get(b.dataset.m))||{})}}
+function saveSet(){
+  const v=id=>$("#"+id).value;
+  const d={n1:v("s-n1").trim().slice(0,30)||"Lui",c1:clamp(num(v("s-c1"),1.2),0.2,4),n2:v("s-n2").trim().slice(0,30)||"Elle",c2:clamp(num(v("s-c2"),0.9),0.2,4),meals:clamp(Math.round(num(v("s-meals"),2)),1,7)};
+  const s=settings();if(d.n1!==s.n1||d.c1!==s.c1||d.n2!==s.n2||d.c2!==s.c2||d.meals!==s.meals)write("settings/main",d);
+}
+async function toggleWake(){
+  try{
+    if(wl){await wl.release();wl=null}
+    else{if(!navigator.wakeLock)throw 0;wl=await navigator.wakeLock.request("screen");wl.addEventListener("release",()=>{wl=null;if(S.route.v==="recipe")VIEWS.recipe.fill(S.route)})}
+  }catch(e){wl=null;toast("L'écran ne peut pas être maintenu allumé ici. Allonge le verrouillage automatique dans les réglages de l'iPad.")}
+  if(S.route.v==="recipe")VIEWS.recipe.fill(S.route);
+}
+
+const ACT={
+  wk(b){const m=new Date(S.monday);m.setDate(m.getDate()+7*num(b.dataset.d,0));S.monday=m;S.editQty=null;watchWeek();const v=VIEWS[S.route.v];v.fill&&v.fill(S.route)},
+  country(b){S.country=b.dataset.c;VIEWS.semaine.fill()},
+  pick(b){const id=b.dataset.id,p=P("picks")+"/"+id;write(p,coll(P("picks")).has(id)?null:{at:Date.now()})},
+  open(b){location.hash="r-"+b.dataset.id},
+  prev(){copyPrev()},
+  check(b){const c=itemCur(b);if(b.dataset.m&&!c.name)return;c.checked=!c.checked;write(itemPath(b),c)},
+  rm(b){if(b.dataset.m){write(itemPath(b),null);return}const c=itemCur(b);c.removed=true;write(itemPath(b),c)},
+  restore(b){const c=itemCur(b);c.removed=false;write(itemPath(b),c)},
+  eq(b){S.editQty=(b.dataset.k?"g:"+b.dataset.k:"m:"+b.dataset.m);VIEWS.courses.fill()},
+  showrem(){S.showRemoved=!S.showRemoved;VIEWS.courses.fill()},
+  copy(){const t=copyText();if(!t.includes("\n")){toast("La liste est vide.");return}try{navigator.clipboard.writeText(t).then(()=>toast("Liste copiée : colle-la dans Notes ou Rappels."),()=>showText(t))}catch(e){showText(t)}},
+  ing(b){const c=S.cook[S.route.id],i=+b.dataset.i;c.i=c.i.includes(i)?c.i.filter(x=>x!==i):[...c.i,i];VIEWS.recipe.fill(S.route)},
+  step(b){const c=S.cook[S.route.id],i=+b.dataset.i;c.s=c.s.includes(i)?c.s.filter(x=>x!==i):[...c.s,i];VIEWS.recipe.fill(S.route)},
+  f(b){const c=S.cook[S.route.id],cur=c.f??factor();c.f=Math.max(0.5,Math.round((cur+num(b.dataset.d,0))*10)/10);VIEWS.recipe.fill(S.route)},
+  freset(){S.cook[S.route.id].f=null;VIEWS.recipe.fill(S.route)},
+  wake(){toggleWake()},
+  addrow(){$("#irows").insertAdjacentHTML("beforeend",irow({q:"",u:"g",n:"",a:"L"}));const ins=document.querySelectorAll("#irows .in");ins[ins.length-1].focus()},
+  rmrow(b){b.closest(".irow").remove()},
+  reset(b){const id=b.dataset.id;ask("Rétablir la recette d'origine ? Tes modifications seront perdues.","Rétablir",()=>{write("recipes/"+id,null);location.hash="r-"+id})},
+  delr(b){const id=b.dataset.id,r=recipes()[id];ask("Supprimer « "+(r?r.name:"cette recette")+" » ?"+(BUILTIN[id]?" Tu pourras la restaurer dans Réglages.":""),"Supprimer",()=>{write("recipes/"+id,BUILTIN[id]?{deleted:true}:null);location.hash="recettes"})},
+  undel(b){write("recipes/"+b.dataset.id,null)},
+  yes(){$("#ov").hidden=true;const f=ASK;ASK=null;f&&f()},
+  no(){$("#ov").hidden=true;ASK=null}
+};
+
+document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;const f=ACT[b.dataset.act];if(f){e.preventDefault();f(b,e)}});
+document.addEventListener("input",e=>{const t=e.target;
+  if(t.id==="q"){S.q=t.value;VIEWS.semaine.grid()}
+  else if(t.id==="rq"){S.rq=t.value;VIEWS.recettes.fill()}
+  else if(t.id==="mn")S.draft.name=t.value;
+  else if(t.id==="mq")S.draft.qty=t.value;
+});
+document.addEventListener("change",e=>{const t=e.target;if(t.id==="ma")S.draft.a=t.value;else if(t.id==="f-img"){$("#f-prev").innerHTML=art({img:t.value})}else if(t.id&&t.id.startsWith("s-"))saveSet()});
+document.addEventListener("keydown",e=>{
+  const t=e.target;
+  if(t.id==="qin"){if(e.key==="Enter"){e.preventDefault();t.blur()}else if(e.key==="Escape"){S.cancelQty=true;t.blur()}}
+  if(e.key==="Escape"&&!$("#ov").hidden)ACT.no();
+});
+document.addEventListener("focusout",e=>{
+  if(e.target.id==="qin")commitQty(e.target);
+  if(pending){pending=false;setTimeout(schedule,0)}
+});
+document.addEventListener("submit",e=>{
+  const fm=e.target;e.preventDefault();
+  if(fm.id==="addf"){
+    const name=S.draft.name.trim();if(!name){$("#mn").focus();return}
+    const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+    write(P("manual")+"/"+id,{name:name.slice(0,80),qty:S.draft.qty.trim().slice(0,40),a:S.draft.a,checked:false,at:Date.now()});
+    S.draft.name="";S.draft.qty="";$("#mn").value="";$("#mq").value="";$("#mn").focus();
+  }else if(fm.id==="ef"){
+    const v=id=>$("#"+id).value.trim(),name=v("f-name");if(!name){$("#f-name").focus();return}
+    const ing=[...document.querySelectorAll("#irows .irow")].map(r=>{const q=r.querySelector(".iq").value.trim();return{q:q===""?null:num(q,null),u:r.querySelector(".iu").value,n:r.querySelector(".in").value.trim().slice(0,80),a:r.querySelector(".ia").value}}).filter(g=>g.n);
+    const n=x=>{const k=num(v(x),null);return k===null?"":Math.round(k)};
+    const obj={name:name.slice(0,80),country:v("f-country"),time:n("f-time"),kcal:n("f-kcal"),p:n("f-p"),g:n("f-g"),l:n("f-l"),use:v("f-use").slice(0,80),img:v("f-img"),ing,steps:$("#f-steps").value.split("\n").map(s=>s.trim()).filter(Boolean),tip:v("f-tip"),updatedAt:Date.now()};
+    const id=fm.dataset.id||"c-"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+    write("recipes/"+id,obj);location.hash="r-"+id;
+  }
+});
+addEventListener("hashchange",go);
+
+function start(d){if(d&&d.cook)S.cook=d.cook;if(d&&d.draft)S.draft={...S.draft,...d.draft};go();connect()}
+const H=window.claude&&window.claude.hot;
+if(H&&H.snapshot)H.snapshot(()=>({cook:S.cook,draft:S.draft}));
+if(H&&H.ready)H.ready(start);else start(H&&H.data||{});
+}
+</script>
+<script>if("serviceWorker"in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
+</body>
+</html>
